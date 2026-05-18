@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中远海控回购数据长图</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 — 长图卡蓝色渐变 Hero 及其组件 */
+      .sheet {
+        width: min(980px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 28px 28px 36px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #174ea6, #2a74d6);
+        color: #fff;
+        border-radius: 10px;
+        padding: 28px 30px 24px;
+        box-shadow: 0 12px 36px rgba(23, 78, 166, 0.16);
+      }
+      .hero .eyebrow {
+        font-size: 14px;
+        opacity: 0.85;
+        margin-bottom: 8px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 34px);
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .hero .sub {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 1.7;
+        opacity: 0.95;
+      }
+      .hero .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .hero .metric {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 14px 16px;
+        backdrop-filter: blur(4px);
+      }
+      .hero .metric .label {
+        font-size: 13px;
+        opacity: 0.85;
+        margin-bottom: 8px;
+      }
+      .hero .metric .value {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .section {
+        margin-top: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .section-title {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .section-note {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+      }
+      .bullet {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .bullet li {
+        padding: 6px 0 6px 18px;
+        position: relative;
+        line-height: 1.7;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bullet li:last-child {
+        border-bottom: none;
+      }
+      .bullet li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--navy);
+        font-weight: 700;
+      }
+      .quote {
+        background: var(--blue-soft);
+        border-left: 4px solid var(--navy);
+        padding: 14px 16px;
+        border-radius: 0 6px 6px 0;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+    <div id="main" class="sheet">
+      <div class="hero">
+        <div class="eyebrow">COSCO SHIPPING Holdings 回购并注销数据核对版</div>
+        <h1>中远海控 2023-2025 回购并注销总览</h1>
+        <div class="sub">
+          按公司年报与官方公告交叉核对。A 股优先采用实施结果公告口径，H
+          股优先采用年报/半年报完成口径。
+        </div>
+        <div class="grid">
+          <div class="metric">
+            <div class="label">累计回购并注销总股数</div>
+            <div class="value">8.66 亿股</div>
+          </div>
+          <div class="metric">
+            <div class="label">累计回购并注销金额</div>
+            <div class="value">98.40 亿元</div>
+          </div>
+          <div class="metric">
+            <div class="label">当前状态</div>
+            <div class="value">已全部注销</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">A 股回购并注销明细</h2>
+        <div class="section-note">
+          截至当前，以下 A
+          股回购股份均已完成注销；金额按实施结果公告统计，通常为不含交易费用口径。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控 A 股回购并注销明细
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">批次</th>
+                <th scope="col">实施期间</th>
+                <th scope="col">回购并注销股数</th>
+                <th scope="col">回购金额</th>
+                <th scope="col">价格区间</th>
+                <th scope="col">均价</th>
+                <th scope="col">注销日期</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第一轮</td>
+                <td>2023-08-31 至 2023-11-28</td>
+                <td>59,999,924 股</td>
+                <td>5.83 亿元</td>
+                <td>9.44-10.09 元/股</td>
+                <td>9.72 元/股</td>
+                <td>2023-11-29</td>
+              </tr>
+              <tr>
+                <td>第二轮</td>
+                <td>2024-11-14 至 2025-04-03</td>
+                <td>99,999,943 股</td>
+                <td>14.04 亿元</td>
+                <td>13.46-14.71 元/股</td>
+                <td>14.04 元/股</td>
+                <td>2025-04-08</td>
+              </tr>
+              <tr>
+                <td>第三轮</td>
+                <td>2025-04-09 至 2025-05-09</td>
+                <td>52,417,606 股</td>
+                <td>7.42 亿元</td>
+                <td>13.06-14.77 元/股</td>
+                <td>未单列</td>
+                <td>2025-05-30</td>
+              </tr>
+              <tr>
+                <td>第四轮</td>
+                <td>2025-11-05 至 2026-01-13</td>
+                <td>55,101,715 股</td>
+                <td>8.25 亿元</td>
+                <td>14.86-14.98 元/股</td>
+                <td>14.97 元/股</td>
+                <td>2026-01-15</td>
+              </tr>
+              <tr class="total-row">
+                <td>合计</td>
+                <td></td>
+                <td>267,519,188 股</td>
+                <td>35.54 亿元</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">H 股回购并注销明细</h2>
+        <div class="section-note">
+          H 股单笔金额披露不如 A 股完整，以下以年报、半年报与已注销口径为主。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控 H 股回购并注销明细
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">批次</th>
+                <th scope="col">实施期间</th>
+                <th scope="col">回购并注销股数</th>
+                <th scope="col">回购金额</th>
+                <th scope="col">注销日期</th>
+                <th scope="col">备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第一轮</td>
+                <td>2023 年至 2024-02</td>
+                <td>155,000,000 股</td>
+                <td>约 10.98 亿元人民币</td>
+                <td>2023-11-17、2024-02-29</td>
+                <td>年报已注销口径可核对</td>
+              </tr>
+              <tr>
+                <td>第二轮</td>
+                <td>2024-10-31 至 2025-05-27</td>
+                <td>319,960,500 股</td>
+                <td>约 36.41 亿元人民币</td>
+                <td>2025-04-09、2025-05-30</td>
+                <td>由 2025 年报累计已注销口径反推</td>
+              </tr>
+              <tr>
+                <td>第三轮</td>
+                <td>2025-10-31 至 2025-12-30</td>
+                <td>123,340,000 股</td>
+                <td>年报未单独拆分披露</td>
+                <td>2026-01-14</td>
+                <td>股数与注销日明确</td>
+              </tr>
+              <tr class="total-row">
+                <td>合计</td>
+                <td></td>
+                <td>598,300,500 股</td>
+                <td>约 62.86 亿元人民币</td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="section" style="margin-top: 0">
+          <h2 class="section-title">关键信息</h2>
+          <ul class="bullet">
+            <li>
+              截至当前，近三年累计回购并注销总股数为 <b>865,819,688 股</b>。
+            </li>
+            <li>
+              其中 A 股 <b>267,519,188 股</b>，H 股 <b>598,300,500 股</b>。
+            </li>
+            <li>累计回购并注销金额折合人民币 <b>98.40 亿元</b>。</li>
+            <li>已披露统计进本表的回购股份，目前均已完成注销。</li>
+          </ul>
+        </div>
+        <div class="section" style="margin-top: 0">
+          <h2 class="section-title">一句话总结</h2>
+          <div class="quote">
+            截至当前，中远海控 2023-2025
+            年已披露回购股份均已完成注销，三年累计回购并注销 8.66 亿股、金额
+            98.40 亿元，其中 A 股 35.54 亿元、H 股 62.86 亿元。
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        数据依据：2023、2024、2025 年年报；A 股实施结果公告；2025
+        半年报；中国证券报电子版 2026-01-15 公告。<br />
+        说明：A
+        股“实施结果公告”与年报“库存股”口径可能因交易费用、跨年分摊而存在差异；H
+        股更适合采用年报与半年报累计口径核对。
+      </div>
+    </div>
+    <script src="theme.js"></script>
+  </body>
+</html>

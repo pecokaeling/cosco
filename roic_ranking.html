@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A股近一年ROIC排行榜</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 */
+      .sheet {
+        width: min(1080px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 28px 28px 36px;
+      }
+      .hero .eyebrow {
+        font-size: 14px;
+        opacity: 0.85;
+        margin-bottom: 6px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 36px);
+        line-height: 1.12;
+        font-weight: 800;
+      }
+      .hero .date {
+        margin-top: 10px;
+        font-size: 14px;
+        opacity: 0.85;
+      }
+      .section-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0 0 10px;
+      }
+      .stat {
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+      }
+      .stat b {
+        color: var(--navy);
+      }
+      .table-wrap {
+        margin-top: 14px;
+      }
+      .rank-col {
+        width: 52px;
+        text-align: center;
+      }
+      .company-col {
+        width: 120px;
+        text-align: left;
+        padding-left: 20px;
+      }
+      .roic-col {
+        width: 110px;
+      }
+      th.rank-col,
+      th.company-col,
+      th.roic-col {
+        font-size: 12px;
+      }
+      .footer {
+        margin-top: 18px;
+        padding: 14px 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+    <main id="main" class="sheet">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="eyebrow">A 股 · 财务指标筛选</div>
+        <h1>近一年 ROIC 排行榜</h1>
+        <div class="date">
+          覆盖全部 A 股，ROIC ≥ 20% · 共 72 家公司入选 · 数据截至 2026 年 5 月
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="section">
+        <div class="section-title">核心统计</div>
+        <div class="section-sub">描述性统计 & 分布特征</div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <span>上榜数量</span>
+            <strong id="statCount">-</strong>
+            <small>ROIC ≥ 20%</small>
+          </div>
+          <div class="stat-card">
+            <span>平均值</span>
+            <strong id="statMean">-</strong>
+            <small>算术平均</small>
+          </div>
+          <div class="stat-card">
+            <span>中位数</span>
+            <strong id="statMedian">-</strong>
+            <small>第 50 百分位</small>
+          </div>
+          <div class="stat-card">
+            <span>标准差</span>
+            <strong id="statStd">-</strong>
+            <small>离散程度</small>
+          </div>
+          <div class="stat-card">
+            <span>最高</span>
+            <strong id="statMax">-</strong>
+            <small>第 1 名</small>
+          </div>
+          <div class="stat-card">
+            <span>门槛</span>
+            <strong id="statMin">-</strong>
+            <small>第 72 名</small>
+          </div>
+        </div>
+
+        <!-- Distribution -->
+        <div style="margin-top: 4px">
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 700;
+              color: var(--muted);
+              margin-bottom: 8px;
+            "
+          >
+            ROIC 区间分布
+          </div>
+          <div class="distro-chart" id="distroChart"></div>
+        </div>
+      </div>
+
+      <!-- Ranking table -->
+      <div class="section">
+        <div class="section-title">完整排名</div>
+        <div class="section-sub">按近一年 ROIC 降序排列</div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              A 股近一年 ROIC 完整排名
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rank-col">#</th>
+                <th scope="col" class="company-col">公司简称</th>
+                <th scope="col" class="roic-col">ROIC</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer">
+        数据来源：公开财务数据筛选 · 近一年 ROIC ≥ 20%<br />
+        仅供参考，不构成投资建议
+      </div>
+    </main>
+
+    <script>
+      const data = [
+        ["同洲电子", 108.62],
+        ["重庆啤酒", 87.81],
+        ["新易盛", 71.64],
+        ["中毅达", 68.84],
+        ["万辰集团", 63.56],
+        ["三瑞智能", 43.09],
+        ["天孚通信", 40.58],
+        ["中际旭创", 40.5],
+        ["三生国健", 40.11],
+        ["TCL智家", 40.07],
+        ["亚翔集成", 39.66],
+        ["宇通客车", 37.45],
+        ["艾力斯", 36.27],
+        ["同花顺", 35.22],
+        ["吉比特", 33.76],
+        ["冰川网络", 33.61],
+        ["特宝生物", 33.08],
+        ["升达林业", 32.93],
+        ["山西汾酒", 32.26],
+        ["贵州茅台", 31.42],
+        ["苏泊尔", 31.37],
+        ["行动教育", 29.39],
+        ["亿联网络", 28.29],
+        ["中科蓝讯", 28.13],
+        ["东鹏饮料", 28.05],
+        ["惠泰医疗", 27.83],
+        ["达仁堂", 27.63],
+        ["拉卡拉", 27.47],
+        ["盐津铺子", 27.39],
+        ["悍高集团", 27.28],
+        ["宏桥控股", 26.51],
+        ["纽威股份", 26.5],
+        ["三美股份", 25.78],
+        ["藏格矿业", 25.32],
+        ["德业股份", 25.18],
+        ["阳光电源", 25.01],
+        ["广合科技", 24.84],
+        ["瑞芯微", 24.62],
+        ["四川黄金", 24.56],
+        ["胜宏科技", 24.39],
+        ["药明康德", 24.3],
+        ["中熔电气", 23.95],
+        ["公牛集团", 23.55],
+        ["美亚光电", 23.43],
+        ["九号公司", 23.35],
+        ["固德电材", 22.61],
+        ["珀莱雅", 22.6],
+        ["国城矿业", 22.55],
+        ["正丹股份", 22.3],
+        ["恺英网络", 22.18],
+        ["赤峰黄金", 22.11],
+        ["福斯达", 22.09],
+        ["思源电气", 22.04],
+        ["羚锐制药", 21.75],
+        ["长川科技", 21.64],
+        ["大豪科技", 21.63],
+        ["安克创新", 21.47],
+        ["豪迈科技", 21.4],
+        ["神马电力", 21.4],
+        ["盛弘股份", 21.33],
+        ["绿联科技", 21.26],
+        ["沪电股份", 21.24],
+        ["法拉电子", 20.84],
+        ["三德科技", 20.77],
+        ["理奇智能", 20.55],
+        ["海信家电", 20.4],
+        ["兔宝宝", 20.38],
+        ["金杯汽车", 20.22],
+        ["捷佳伟创", 20.11],
+        ["云铝股份", 20.07],
+        ["春风动力", 20.06],
+        ["共创草坪", 20.01],
+      ];
+
+      const roics = data.map((d) => d[1]);
+      const n = roics.length;
+      const sum = roics.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const sorted = [...roics].sort((a, b) => a - b);
+      const median =
+        n % 2 === 0
+          ? (sorted[n / 2 - 1] + sorted[n / 2]) / 2
+          : sorted[Math.floor(n / 2)];
+      const max = Math.max(...roics);
+      const min = Math.min(...roics);
+      const variance = roics.reduce((s, v) => s + (v - mean) ** 2, 0) / n;
+      const std = Math.sqrt(variance);
+
+      document.getElementById("statCount").textContent = n + " 家";
+      document.getElementById("statMean").textContent = mean.toFixed(2) + "%";
+      document.getElementById("statMedian").textContent =
+        median.toFixed(2) + "%";
+      document.getElementById("statStd").textContent = std.toFixed(2) + "%";
+      document.getElementById("statMax").textContent = max.toFixed(2) + "%";
+      document.getElementById("statMin").textContent = min.toFixed(2) + "%";
+
+      // Distribution buckets & chart
+      const buckets = [
+        { label: "20-25%", min: 20, max: 25 },
+        { label: "25-30%", min: 25, max: 30 },
+        { label: "30-35%", min: 30, max: 35 },
+        { label: "35-40%", min: 35, max: 40 },
+        { label: "40-45%", min: 40, max: 45 },
+        { label: "45-65%", min: 45, max: 65 },
+        { label: "65-110%", min: 65, max: 110 },
+      ];
+      const colors = [
+        "#0f8a5f",
+        "#1fa06a",
+        "#3bb87a",
+        "#d4821a",
+        "#e8912d",
+        "#d45a2a",
+        "#d42a2a",
+      ];
+
+      const distro = buckets.map((b) => ({
+        ...b,
+        count: roics.filter((v) => v >= b.min && v < b.max).length,
+        color: colors[buckets.indexOf(b)],
+      }));
+
+      const maxCount = Math.max(...distro.map((d) => d.count));
+      const chart = document.getElementById("distroChart");
+      distro.forEach((d) => {
+        const wrap = document.createElement("div");
+        wrap.className = "distro-bar-wrap";
+        const h = d.count > 0 ? Math.max(6, (d.count / maxCount) * 100) : 0;
+        wrap.innerHTML = `
+        <div class="distro-count">${d.count}家</div>
+        <div class="distro-bar" style="height:${h}%;background:${d.color}"></div>
+        <div class="distro-label">${d.label}</div>
+      `;
+        chart.appendChild(wrap);
+      });
+
+      // Table with inline bars
+      const tbody = document.getElementById("tableBody");
+      const maxRoic = max;
+      data.forEach(([name, roic], i) => {
+        const tr = document.createElement("tr");
+        const pct = (roic / maxRoic) * 100;
+        const barColor =
+          roic >= 50 ? "#d42a2a" : roic >= 30 ? "#d4821a" : "#0f8a5f";
+        const rankClass = i < 3 ? " rank-top" : "";
+        tr.innerHTML = `
+        <td class="rank${rankClass}">${i + 1}</td>
+        <td class="company">${name}</td>
+        <td class="roic" style="position:relative">
+          <span class="bar-bg" style="width:${pct}%;background:${barColor}"></span>
+          <span style="position:relative;z-index:1">${roic.toFixed(2)}%</span>
+        </td>
+      `;
+        tbody.appendChild(tr);
+      });
+    </script>
+    <script src="theme.js"></script>
+  </body>
+</html>

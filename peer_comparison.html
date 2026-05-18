@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控同行对比</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 */
+      .red {
+        color: var(--red) !important;
+      }
+      .green {
+        color: var(--green) !important;
+      }
+      .chip {
+        display: inline-block;
+        padding: 1px 8px;
+        font-size: 11px;
+        font-weight: 800;
+        border-radius: 4px;
+      }
+      .chip.navy {
+        background: var(--blue-soft);
+        color: var(--navy);
+      }
+      .chip.green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .chip.red {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .footnote {
+        margin-top: 28px;
+        padding: 20px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+        border-top: 1px solid var(--line);
+      }
+      .footnote code {
+        background: var(--line);
+        padding: 0.15em 0.4em;
+        border-radius: 4px;
+        font-size: 0.875em;
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="kicker">Peer comparison · 2025</p>
+          <h1>全球集运同行横向对比</h1>
+          <p class="lede">
+            这一页把中远海控和马士基、赫伯罗特、东方海外、ZIM、长荣、阳明、万海放在一起看。重点看两类指标：ROE、分红率这种可以跨币种直接比较的比例指标；收入、净利这种规模指标则按披露币种分组展示。
+          </p>
+          <div class="notice">
+            直接比较各家公司“股价”容易误导，因为币种、股本、每股面值和上市市场都不同。更合理的价格比较应使用
+            PE、PB、股息率和市值，这些字段已在
+            <code>data/peer_comparison.csv</code>
+            预留，后续接入统一行情表后再生成估值价格图。
+          </div>
+
+          <div class="score-grid">
+            <div class="score">
+              <span>样本公司</span>
+              <strong>8 家</strong>
+              <small>覆盖中、欧、美、台主要集运股</small>
+            </div>
+            <div class="score">
+              <span>中远海控 ROE</span>
+              <strong>13.17%</strong>
+              <small>样本内最高，按归母口径</small>
+            </div>
+            <div class="score">
+              <span>中远海控分红率</span>
+              <strong>50.0%</strong>
+              <small>处于同行中上水平</small>
+            </div>
+            <div class="score">
+              <span>当前估值列</span>
+              <strong>已补</strong>
+              <small>PE / PB / 股息率按最近可得行情</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>价格与估值</h2>
+            <p>
+              这里比较的是 PE、PB、股息率，而不是直接股价。多数同行采用
+              StockAnalysis 当前统计口径，中远海控采用本项目 A 股 2026-05-08
+              收盘口径；后续应接入统一行情表，进一步固定估值日期和价格来源。
+            </p>
+          </div>
+
+          <div class="chart-grid">
+            <div class="panel">
+              <h3>当前 PE</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">22.41x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">马士基</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 87.4%"></div>
+                  </div>
+                  <div class="bar-value">19.59x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明海运</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 45.6%"></div>
+                  </div>
+                  <div class="bar-value">10.21x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 35.2%"></div>
+                  </div>
+                  <div class="bar-value">7.89x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">中远海控</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 31.5%"></div>
+                  </div>
+                  <div class="bar-value">7.05x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海航运</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 30.5%"></div>
+                  </div>
+                  <div class="bar-value">6.83x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 29.9%"></div>
+                  </div>
+                  <div class="bar-value">6.69x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">长荣海运</div>
+                  <div class="track">
+                    <div class="fill red" style="width: 29.8%"></div>
+                  </div>
+                  <div class="bar-value">6.68x</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>当前 PB</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">1.13x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">中远海控</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 82.3%"></div>
+                  </div>
+                  <div class="bar-value">0.93x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 78.8%"></div>
+                  </div>
+                  <div class="bar-value">0.89x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 70.8%"></div>
+                  </div>
+                  <div class="bar-value">0.80x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">长荣海运</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 69%"></div>
+                  </div>
+                  <div class="bar-value">0.78x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海航运</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 69%"></div>
+                  </div>
+                  <div class="bar-value">0.78x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">马士基</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 49.6%"></div>
+                  </div>
+                  <div class="bar-value">0.56x</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明海运</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 46.9%"></div>
+                  </div>
+                  <div class="bar-value">0.53x</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 14px">
+            <h3>当前股息率</h3>
+            <div class="bar-list">
+              <div class="bar-row">
+                <div class="bar-name">长荣海运</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 100%"></div>
+                </div>
+                <div class="bar-value">7.57%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">ZIM</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 98.8%"></div>
+                </div>
+                <div class="bar-value">7.48%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">中远海控</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 94.2%"></div>
+                </div>
+                <div class="bar-value">7.13%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">东方海外</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 83.8%"></div>
+                </div>
+                <div class="bar-value">6.34%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">万海航运</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 60.5%"></div>
+                </div>
+                <div class="bar-value">4.58%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">阳明海运</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 53.8%"></div>
+                </div>
+                <div class="bar-value">4.07%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">马士基</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 41.6%"></div>
+                </div>
+                <div class="bar-value">3.15%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">赫伯罗特</div>
+                <div class="track">
+                  <div class="fill teal" style="width: 34.2%"></div>
+                </div>
+                <div class="bar-value">2.59%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>回购并注销</h2>
+            <p>
+              这一模块先展示中远海控已核对的回购并注销数据。同行回购数据暂未结构化进
+              CSV，后续可新增
+              <code>data/peer_buybacks.csv</code> 后再做横向比较。
+            </p>
+          </div>
+
+          <div class="buyback-grid">
+            <div class="buyback-card">
+              <span>累计回购并注销股数</span>
+              <strong>8.66 亿股</strong>
+              <small>2023-2025 已披露统计口径</small>
+            </div>
+            <div class="buyback-card">
+              <span>累计回购并注销金额</span>
+              <strong>98.40 亿</strong>
+              <small>折合人民币</small>
+            </div>
+            <div class="buyback-card">
+              <span>A 股回购注销</span>
+              <strong>35.54 亿</strong>
+              <small>267,519,188 股</small>
+            </div>
+            <div class="buyback-card">
+              <span>H 股回购注销</span>
+              <strong>62.86 亿</strong>
+              <small>598,300,500 股</small>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="panel">
+              <h3>年度回购金额</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">2025</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">65.61 亿元</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">2024</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 30.8%"></div>
+                  </div>
+                  <div class="bar-value">20.18 亿元</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">2023</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 19.2%"></div>
+                  </div>
+                  <div class="bar-value">12.61 亿元</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>股本回报意义</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">回购注销总股数</div>
+                  <div class="track">
+                    <div class="fill" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">8.66 亿股</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">其中 H 股</div>
+                  <div class="track">
+                    <div class="fill" style="width: 69.1%"></div>
+                  </div>
+                  <div class="bar-value">5.98 亿股</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">其中 A 股</div>
+                  <div class="track">
+                    <div class="fill" style="width: 30.9%"></div>
+                  </div>
+                  <div class="bar-value">2.68 亿股</div>
+                </div>
+              </div>
+              <p class="footnote" style="padding: 12px 0 0">
+                回购并注销会减少股本，在总分红金额不变时提高每股分红承载能力，也会提高每股净资产和每股收益的敏感度。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>可直接横向比较</h2>
+            <p>
+              ROE
+              和分红率不受币种影响，更适合先拿来比较同行之间的盈利效率和股东回报强度。
+            </p>
+          </div>
+
+          <div class="chart-grid">
+            <div class="panel">
+              <h3>2025 ROE</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">中远海控</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">13.17%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">长荣海运</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 92.3%"></div>
+                  </div>
+                  <div class="bar-value">12.16%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 90.5%"></div>
+                  </div>
+                  <div class="bar-value">11.92%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海航运</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 86.8%"></div>
+                  </div>
+                  <div class="bar-value">11.43%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 85.7%"></div>
+                  </div>
+                  <div class="bar-value">11.29%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明海运</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 39.9%"></div>
+                  </div>
+                  <div class="bar-value">5.25%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">马士基</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 36.5%"></div>
+                  </div>
+                  <div class="bar-value">4.81%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特</div>
+                  <div class="track">
+                    <div class="fill green" style="width: 36%"></div>
+                  </div>
+                  <div class="bar-value">4.74%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>2025 分红率</h3>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">57.0%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">长荣海运</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 88.6%"></div>
+                  </div>
+                  <div class="bar-value">50.5%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">中远海控</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 87.7%"></div>
+                  </div>
+                  <div class="bar-value">50.0%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 87.7%"></div>
+                  </div>
+                  <div class="bar-value">50.0%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 87.7%"></div>
+                  </div>
+                  <div class="bar-value">50.0%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明海运</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 71.6%"></div>
+                  </div>
+                  <div class="bar-value">40.8%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">马士基</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 70.2%"></div>
+                  </div>
+                  <div class="bar-value">40.0%</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海航运</div>
+                  <div class="track">
+                    <div class="fill teal" style="width: 47%"></div>
+                  </div>
+                  <div class="bar-value">26.8%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>规模指标按币种分组</h2>
+            <p>
+              收入和净利不能把人民币、美元、新台币混在同一根标尺里。这里按披露币种分组，每组内部的长度才有可比意义。
+            </p>
+          </div>
+
+          <div class="group-grid">
+            <div class="panel compact">
+              <div class="group-title">
+                <h3>人民币口径</h3>
+                <span>CNY bn</span>
+              </div>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">中远收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">2,195.0</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">中远净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 14.1%"></div>
+                  </div>
+                  <div class="bar-value">308.7</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel compact">
+              <div class="group-title">
+                <h3>美元口径</h3>
+                <span>USD bn</span>
+              </div>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">马士基收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">54.0</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 39.1%"></div>
+                  </div>
+                  <div class="bar-value">21.1</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 18%"></div>
+                  </div>
+                  <div class="bar-value">9.7</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM 收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 12.8%"></div>
+                  </div>
+                  <div class="bar-value">6.9</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">马士基净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 5%"></div>
+                  </div>
+                  <div class="bar-value">2.7</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">东方海外净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 2.8%"></div>
+                  </div>
+                  <div class="bar-value">1.5</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">赫伯罗特净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 1.9%"></div>
+                  </div>
+                  <div class="bar-value">1.0</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">ZIM 净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 0.9%"></div>
+                  </div>
+                  <div class="bar-value">0.5</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel compact">
+              <div class="group-title">
+                <h3>新台币口径</h3>
+                <span>TWD bn</span>
+              </div>
+              <div class="bar-list">
+                <div class="bar-row">
+                  <div class="bar-name">长荣收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 100%"></div>
+                  </div>
+                  <div class="bar-value">379.1</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 43.1%"></div>
+                  </div>
+                  <div class="bar-value">163.6</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海收入</div>
+                  <div class="track">
+                    <div class="fill" style="width: 37%"></div>
+                  </div>
+                  <div class="bar-value">140.4</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">长荣净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 18.1%"></div>
+                  </div>
+                  <div class="bar-value">68.6</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">万海净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 8.3%"></div>
+                  </div>
+                  <div class="bar-value">31.5</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-name">阳明净利</div>
+                  <div class="track">
+                    <div class="fill amber" style="width: 4.5%"></div>
+                  </div>
+                  <div class="bar-value">17.1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel compact" style="margin-top: 14px">
+            <div class="group-title">
+              <h3>统一人民币估算口径</h3>
+              <span>CNY bn · 2025 年均汇率估算</span>
+            </div>
+            <div class="bar-list">
+              <div class="bar-row">
+                <div class="bar-name">中远海控收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 100%"></div>
+                </div>
+                <div class="bar-value">2,195.0</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">马士基收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 17.7%"></div>
+                </div>
+                <div class="bar-value">388.1</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">赫伯罗特收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 6.9%"></div>
+                </div>
+                <div class="bar-value">151.7</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">长荣海运收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 4%"></div>
+                </div>
+                <div class="bar-value">87.4</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">东方海外收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 3.2%"></div>
+                </div>
+                <div class="bar-value">69.9</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">ZIM 收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 2.3%"></div>
+                </div>
+                <div class="bar-value">49.6</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">阳明海运收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 1.7%"></div>
+                </div>
+                <div class="bar-value">37.7</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">万海航运收入</div>
+                <div class="track">
+                  <div class="fill" style="width: 1.5%"></div>
+                </div>
+                <div class="bar-value">32.4</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">中远海控净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 14.1%"></div>
+                </div>
+                <div class="bar-value">308.7</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">马士基净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.9%"></div>
+                </div>
+                <div class="bar-value">19.6</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">长荣海运净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.7%"></div>
+                </div>
+                <div class="bar-value">15.8</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">东方海外净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.5%"></div>
+                </div>
+                <div class="bar-value">10.9</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">万海航运净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.3%"></div>
+                </div>
+                <div class="bar-value">7.3</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">赫伯罗特净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.3%"></div>
+                </div>
+                <div class="bar-value">7.2</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">阳明海运净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.2%"></div>
+                </div>
+                <div class="bar-value">3.9</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-name">ZIM 净利</div>
+                <div class="track">
+                  <div class="fill amber" style="width: 0.2%"></div>
+                </div>
+                <div class="bar-value">3.4</div>
+              </div>
+            </div>
+            <p class="footnote" style="padding: 12px 0 0">
+              换算假设：1 USD = 7.1873 CNY；1 CNY = 4.3359 TWD，即 1 TWD ≈
+              0.2306 CNY。此处只用于规模感比较，不作为会计折算口径。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>完整数据表</h2>
+            <p>
+              数据来自 <code>../data/peer_comparison.csv</code>，来源说明见
+              <code>../data/peer_sources.md</code
+              >。台湾三家同行目前仍需用官方年报/MOPS
+              做最终复核；估值价格字段留空，等待统一行情日期后填充。
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">
+                中远海控与全球集运同行核心数据完整对比
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">公司</th>
+                  <th scope="col">代码</th>
+                  <th scope="col">市场</th>
+                  <th scope="col">币种</th>
+                  <th scope="col">收入 bn</th>
+                  <th scope="col">净利 bn</th>
+                  <th scope="col">权益 bn</th>
+                  <th scope="col">ROE</th>
+                  <th scope="col">每股分红</th>
+                  <th scope="col">分红率</th>
+                  <th scope="col">PE</th>
+                  <th scope="col">PB</th>
+                  <th scope="col">股息率</th>
+                  <th scope="col">估值日</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>中远海控</td>
+                  <td>601919.SH / 01919.HK</td>
+                  <td>SSE / HKEX</td>
+                  <td><span class="chip">CNY</span></td>
+                  <td class="num">2,195.040</td>
+                  <td class="num">308.680</td>
+                  <td class="num">2,322.650</td>
+                  <td class="num">13.17%</td>
+                  <td class="num">1.00 CNY</td>
+                  <td class="num">50.0%</td>
+                  <td class="num">7.05x</td>
+                  <td class="num">0.93x</td>
+                  <td class="num">7.13%</td>
+                  <td>2026-05-08</td>
+                </tr>
+                <tr>
+                  <td>马士基</td>
+                  <td>MAERSK-B.CO</td>
+                  <td>Nasdaq Copenhagen</td>
+                  <td><span class="chip">USD</span></td>
+                  <td class="num">54.000</td>
+                  <td class="num">2.725</td>
+                  <td class="num">56.696</td>
+                  <td class="num">4.81%</td>
+                  <td class="num">480.00 DKK</td>
+                  <td class="num">40.0%</td>
+                  <td class="num">19.59x</td>
+                  <td class="num">0.56x</td>
+                  <td class="num">3.15%</td>
+                  <td>2026-05-08</td>
+                </tr>
+                <tr>
+                  <td>赫伯罗特</td>
+                  <td>HLAG.DE</td>
+                  <td>XETRA</td>
+                  <td><span class="chip">USD</span></td>
+                  <td class="num">21.100</td>
+                  <td class="num">1.000</td>
+                  <td class="num">21.100</td>
+                  <td class="num">4.74%</td>
+                  <td class="num">3.00 EUR</td>
+                  <td class="num">57.0%</td>
+                  <td class="num">22.41x</td>
+                  <td class="num">1.13x</td>
+                  <td class="num">2.59%</td>
+                  <td>2026-05-08</td>
+                </tr>
+                <tr>
+                  <td>东方海外国际</td>
+                  <td>0316.HK</td>
+                  <td>HKEX</td>
+                  <td><span class="chip">USD</span></td>
+                  <td class="num">9.722</td>
+                  <td class="num">1.514</td>
+                  <td class="num">13.409</td>
+                  <td class="num">11.29%</td>
+                  <td class="num">1.14 USD</td>
+                  <td class="num">50.0%</td>
+                  <td class="num">7.89x</td>
+                  <td class="num">0.89x</td>
+                  <td class="num">6.34%</td>
+                  <td>2026-05-11</td>
+                </tr>
+                <tr>
+                  <td>ZIM</td>
+                  <td>ZIM</td>
+                  <td>NYSE</td>
+                  <td><span class="chip">USD</span></td>
+                  <td class="num">6.904</td>
+                  <td class="num">0.479</td>
+                  <td class="num">4.021</td>
+                  <td class="num">11.92%</td>
+                  <td class="num">1.99 USD</td>
+                  <td class="num">50.0%</td>
+                  <td class="num">6.69x</td>
+                  <td class="num">0.80x</td>
+                  <td class="num">7.48%</td>
+                  <td>2026-05-08</td>
+                </tr>
+                <tr>
+                  <td>长荣海运</td>
+                  <td>2603.TW</td>
+                  <td>TWSE</td>
+                  <td><span class="chip">TWD</span></td>
+                  <td class="num">379.069</td>
+                  <td class="num">68.581</td>
+                  <td class="num">563.818</td>
+                  <td class="num">12.16%</td>
+                  <td class="num">16.00 TWD</td>
+                  <td class="num">50.5%</td>
+                  <td class="num">6.68x</td>
+                  <td class="num">0.78x</td>
+                  <td class="num">7.57%</td>
+                  <td>2026-05-08</td>
+                </tr>
+                <tr>
+                  <td>阳明海运</td>
+                  <td>2609.TW</td>
+                  <td>TWSE</td>
+                  <td><span class="chip">TWD</span></td>
+                  <td class="num">163.558</td>
+                  <td class="num">17.097</td>
+                  <td class="num">325.851</td>
+                  <td class="num">5.25%</td>
+                  <td class="num">2.00 TWD</td>
+                  <td class="num">40.8%</td>
+                  <td class="num">10.21x</td>
+                  <td class="num">0.53x</td>
+                  <td class="num">4.07%</td>
+                  <td>2026-05-05</td>
+                </tr>
+                <tr>
+                  <td>万海航运</td>
+                  <td>2615.TW</td>
+                  <td>TWSE</td>
+                  <td><span class="chip">TWD</span></td>
+                  <td class="num">140.353</td>
+                  <td class="num">31.465</td>
+                  <td class="num">275.317</td>
+                  <td class="num">11.43%</td>
+                  <td class="num">3.00 TWD</td>
+                  <td class="num">26.8%</td>
+                  <td class="num">6.83x</td>
+                  <td class="num">0.78x</td>
+                  <td class="num">4.58%</td>
+                  <td>2026-05-08</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footnote">
+      数据为第一版同行横向对比，主要用于研究展示。不同公司财报币种、股本结构、分红制度和会计口径不同，直接股价不具备横向可比性；后续建议新增
+      <code>data/market_prices.csv</code> 后统一计算 PE、PB、股息率和市值。
+    </footer>
+    <script src="theme.js"></script>
+  </body>
+</html>

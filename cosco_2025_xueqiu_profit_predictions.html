@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控 2025 年雪球利润预测样本</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .prediction-page {
+        letter-spacing: 0;
+      }
+
+      .prediction-page .sheet {
+        width: min(1220px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 0 0 46px;
+      }
+
+      .prediction-page .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: clamp(30px, 4vw, 46px);
+        border-radius: 10px;
+      }
+
+      .prediction-page .hero h1 {
+        max-width: 980px;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 1.05;
+        text-wrap: balance;
+      }
+
+      .prediction-page .hero .lede {
+        max-width: 880px;
+        font-size: 15px;
+        line-height: 1.85;
+        text-wrap: pretty;
+      }
+
+      .prediction-page .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .prediction-page .metric {
+        min-width: 0;
+        min-height: 126px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.11);
+        padding: 16px;
+        color: #fff;
+        box-shadow: none;
+        backdrop-filter: blur(8px);
+      }
+
+      .prediction-page .metric span {
+        display: block;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        font-weight: 900;
+        line-height: 1.4;
+      }
+
+      .prediction-page .metric strong {
+        display: block;
+        margin-top: 10px;
+        color: #fff;
+        font-size: clamp(27px, 3vw, 36px);
+        font-weight: 950;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prediction-page .metric small {
+        display: block;
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .prediction-page .section {
+        scroll-margin-top: 86px;
+      }
+
+      .prediction-page .section-title {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 950;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      .prediction-page .section-note {
+        max-width: 680px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        text-wrap: pretty;
+      }
+
+      .prediction-page .actual-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .prediction-page .actual {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .prediction-page .actual::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: linear-gradient(90deg, var(--navy), var(--teal));
+      }
+
+      .prediction-page .actual .q {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .prediction-page .actual .num {
+        display: block;
+        margin-top: 18px;
+        color: var(--navy);
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 950;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      [data-theme="dark"] .prediction-page .actual .num {
+        color: var(--teal-light);
+      }
+
+      .prediction-page .actual small {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .prediction-page .quarter-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .prediction-page .quarter-row {
+        display: grid;
+        grid-template-columns: 72px 132px minmax(0, 1fr);
+        gap: 14px;
+        align-items: stretch;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 14px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .prediction-page .quarter-tag {
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--gradient-card);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 950;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prediction-page .actual-box {
+        display: grid;
+        align-content: center;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--blue-soft), var(--panel) 18%);
+        padding: 14px;
+      }
+
+      .prediction-page .actual-box span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .prediction-page .actual-box strong {
+        margin-top: 5px;
+        color: var(--ink);
+        font-size: 27px;
+        font-weight: 950;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prediction-page .chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .prediction-page .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        max-width: 100%;
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 900;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .prediction-page .chip .value {
+        margin: 0 3px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prediction-page .chip.good {
+        background: var(--green-bg);
+        border-color: color-mix(in srgb, var(--green), transparent 72%);
+        color: var(--green);
+      }
+
+      .prediction-page .chip.warn {
+        background: var(--amber-bg);
+        border-color: color-mix(in srgb, var(--amber), transparent 72%);
+        color: var(--amber);
+      }
+
+      .prediction-page .chip.miss {
+        background: var(--red-bg);
+        border-color: color-mix(in srgb, var(--red), transparent 72%);
+        color: var(--red);
+      }
+
+      .prediction-page .chip.ai {
+        background: color-mix(in srgb, #6b46a0, var(--panel) 84%);
+        border-color: color-mix(in srgb, #6b46a0, transparent 72%);
+        color: #6b46a0;
+      }
+
+      [data-theme="dark"] .prediction-page .chip.ai {
+        color: #d8b4fe;
+      }
+
+      .prediction-page .forecast-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+
+      .prediction-page .forecast-card {
+        min-width: 0;
+        min-height: 166px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .prediction-page .forecast-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--teal), var(--amber));
+      }
+
+      .prediction-page .forecast-card strong {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.45;
+        text-wrap: balance;
+      }
+
+      .prediction-page .forecast-card span {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.75;
+        text-wrap: pretty;
+      }
+
+      .prediction-page .table-wrap {
+        margin-top: 14px;
+        border-radius: 8px;
+      }
+
+      .prediction-page table {
+        min-width: 1240px;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prediction-page th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        white-space: nowrap;
+      }
+
+      .prediction-page td {
+        vertical-align: top;
+      }
+
+      .prediction-page .name-cell {
+        color: var(--ink);
+        font-weight: 950;
+        white-space: nowrap;
+      }
+
+      .prediction-page .cell-center {
+        text-align: center;
+      }
+
+      .prediction-page .num-cell,
+      .prediction-page .range-cell {
+        text-align: right;
+        color: var(--ink);
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .prediction-page .range-cell {
+        color: var(--navy);
+      }
+
+      [data-theme="dark"] .prediction-page .range-cell {
+        color: var(--teal-light);
+      }
+
+      .prediction-page .note-cell {
+        min-width: 240px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        text-wrap: pretty;
+      }
+
+      .prediction-page .url-cell {
+        min-width: 280px;
+        font-size: 11px;
+        line-height: 1.7;
+        word-break: break-word;
+      }
+
+      .prediction-page .url-cell a {
+        color: var(--navy);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      [data-theme="dark"] .prediction-page .url-cell a {
+        color: var(--teal-light);
+      }
+
+      .prediction-page .empty {
+        color: color-mix(in srgb, var(--muted), transparent 28%);
+        text-align: center;
+      }
+
+      .prediction-page .footnotes {
+        display: grid;
+        gap: 8px;
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      .prediction-page .footnotes li {
+        border-left: 3px solid var(--line);
+        padding: 4px 0 4px 12px;
+      }
+
+      .prediction-page .col-user {
+        width: 112px;
+      }
+      .prediction-page .col-date {
+        width: 82px;
+      }
+      .prediction-page .col-type {
+        width: 84px;
+      }
+      .prediction-page .col-quarter {
+        width: 58px;
+      }
+      .prediction-page .col-half {
+        width: 62px;
+      }
+      .prediction-page .col-year {
+        width: 72px;
+      }
+      .prediction-page .col-note {
+        width: 286px;
+      }
+      .prediction-page .col-source {
+        width: 310px;
+      }
+
+      @media (max-width: 980px) {
+        .prediction-page .metrics,
+        .prediction-page .actual-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .prediction-page .quarter-row {
+          grid-template-columns: 64px minmax(110px, 0.35fr) minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .prediction-page .sheet {
+          width: min(100% - 24px, 1220px);
+        }
+
+        .prediction-page .hero {
+          padding: 24px 18px;
+        }
+
+        .prediction-page .metrics,
+        .prediction-page .actual-grid,
+        .prediction-page .forecast-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .prediction-page .metric {
+          min-height: 0;
+        }
+
+        .prediction-page .quarter-row {
+          grid-template-columns: 54px 1fr;
+        }
+
+        .prediction-page .quarter-tag {
+          min-height: 76px;
+        }
+
+        .prediction-page .chips {
+          grid-column: 1 / -1;
+        }
+
+        .prediction-page .chip {
+          width: 100%;
+          justify-content: flex-start;
+          border-radius: 8px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body class="prediction-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+    <main id="main" class="sheet">
+      <section class="hero">
+        <p class="kicker">雪球公开可检索样本 · 单位：亿元人民币</p>
+        <h1>中远海控 2025 年利润预测样本整理</h1>
+        <p class="lede">
+          这版把 2025
+          年一季度到四季度、上半年/下半年、全年口径拆开记录。同一用户在不同时间给出的口径合并到同一行，出处按
+          Q1、Q2、Q3、Q4、FY 标注完整链接。
+        </p>
+        <ul class="metrics">
+          <li class="metric">
+            <span>全年实际归母净利润</span>
+            <strong>308.68 亿</strong>
+            <small>来自本地 2025 年报季度数据汇总</small>
+          </li>
+          <li class="metric">
+            <span>季度预测覆盖</span>
+            <strong>Q1-Q4</strong>
+            <small>共 20 个季度预测单元</small>
+          </li>
+          <li class="metric">
+            <span>入库样本</span>
+            <strong>20 条</strong>
+            <small>同一用户多口径已合并为一行</small>
+          </li>
+          <li class="metric">
+            <span>最大提醒</span>
+            <strong>非全量</strong>
+            <small>雪球动态存在登录、搜索索引和删除限制</small>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">2025 年实际利润底座</h2>
+          <p class="section-note">
+            口径为归属于上市公司股东的净利润，来自本地
+            <a href="../data/cosco_quarterly_profit.csv"
+              >data/cosco_quarterly_profit.csv</a
+            >。
+          </p>
+        </div>
+        <div class="actual-grid">
+          <div class="actual">
+            <div class="q"><span>Q1</span><span>1-3 月</span></div>
+            <span class="num">116.95 亿</span>
+            <small>全年占比 37.9%</small>
+          </div>
+          <div class="actual">
+            <div class="q"><span>Q2</span><span>4-6 月</span></div>
+            <span class="num">58.42 亿</span>
+            <small>全年占比 18.9%</small>
+          </div>
+          <div class="actual">
+            <div class="q"><span>Q3</span><span>7-9 月</span></div>
+            <span class="num">95.33 亿</span>
+            <small>全年占比 30.9%</small>
+          </div>
+          <div class="actual">
+            <div class="q"><span>Q4</span><span>10-12 月</span></div>
+            <span class="num">37.99 亿</span>
+            <small>全年占比 12.3%</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">按季度对照</h2>
+          <p class="section-note">
+            绿色表示区间或下限口径被实际值覆盖；黄色表示有偏差但仍接近；红色表示偏离明显。下限口径不等同于精确预测。
+          </p>
+        </div>
+        <div class="quarter-list">
+          <div class="quarter-row">
+            <div class="quarter-tag">Q1</div>
+            <div class="actual-box">
+              <span>实际</span><strong>116.95</strong>
+            </div>
+            <div class="chips">
+              <span class="chip good"
+                >Terry_JW <span class="value">100+</span> · 实际高于下限</span
+              >
+              <span class="chip miss"
+                >树上的男爵Ray <span class="value">70</span> · 低 46.95</span
+              >
+              <span class="chip warn"
+                >波涛滚滚WAVE <span class="value">100</span> · 低 16.95</span
+              >
+              <span class="chip good"
+                >ArthasYe <span class="value">123</span> · 高 6.05</span
+              >
+            </div>
+          </div>
+          <div class="quarter-row">
+            <div class="quarter-tag">Q2</div>
+            <div class="actual-box">
+              <span>实际</span><strong>58.42</strong>
+            </div>
+            <div class="chips">
+              <span class="chip good"
+                >高贤的金融小蘑菇 <span class="value">60-80</span> · 低于区间
+                1.58</span
+              >
+              <span class="chip good"
+                >大大的幸运馅饼8 <span class="value">65</span> · 高 6.58</span
+              >
+              <span class="chip warn"
+                >波涛滚滚WAVE <span class="value">72</span> · 高 13.58</span
+              >
+              <span class="chip warn"
+                >莫伊露/朝阳永续 <span class="value">75</span> · 高 16.58</span
+              >
+              <span class="chip miss"
+                >ArthasYe <span class="value">81</span> · 高 22.58</span
+              >
+              <span class="chip warn"
+                >Terry_JW <span class="value">70-80</span> · 实际低于区间
+                11.58</span
+              >
+            </div>
+          </div>
+          <div class="quarter-row">
+            <div class="quarter-tag">Q3</div>
+            <div class="actual-box">
+              <span>实际</span><strong>95.33</strong>
+            </div>
+            <div class="chips">
+              <span class="chip miss"
+                >波涛滚滚WAVE <span class="value">72</span> · 低 23.33</span
+              >
+              <span class="chip warn"
+                >Terry_JW <span class="value">100+</span> · 低于下限 4.67</span
+              >
+            </div>
+          </div>
+          <div class="quarter-row">
+            <div class="quarter-tag">Q4</div>
+            <div class="actual-box">
+              <span>实际</span><strong>37.99</strong>
+            </div>
+            <div class="chips">
+              <span class="chip miss"
+                >波涛滚滚WAVE <span class="value">72</span> · 高 34.01</span
+              >
+              <span class="chip miss"
+                >阅研价投 <span class="value">80-85</span> · 高 42.01+</span
+              >
+              <span class="chip good"
+                >Captain-Nemo船长 <span class="value">35-41</span> ·
+                区间覆盖</span
+              >
+              <span class="chip good"
+                >二哥价值投机 <span class="value">34.3</span> · 低 3.69</span
+              >
+              <span class="chip warn"
+                >Terry_JW <span class="value">50</span> · 高 12.01</span
+              >
+              <span class="chip warn"
+                >弗兰克的鱼 <span class="value">50-57.07</span> · 高
+                12.01+</span
+              >
+              <span class="chip warn"
+                >丁菲特 <span class="value">40-50</span> · 高 2.01+</span
+              >
+              <span class="chip ai"
+                >雪雪小水手 <span class="value">80-90</span> · AI 推演偏高</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">半年度与全年口径</h2>
+          <p class="section-note">
+            H1 实际 175.37 亿，H2 实际 133.32 亿，全年实际 308.68
+            亿。全年预测很多并非季度拆分，单独列出更干净。
+          </p>
+        </div>
+        <div class="forecast-grid">
+          <div class="forecast-card">
+            <strong>南京天空：H1 160 / H2 100 / 全年 260</strong>
+            <span
+              >H1 低 15.37 亿，H2 低 33.32 亿，全年低 48.68
+              亿。原文明确提示为毛估。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>树上的男爵Ray：Q1 70 / 全年 280</strong>
+            <span
+              >Q1 低 46.95 亿，全年低 28.68 亿；基于 Q4 环比和 CCFI
+              企稳假设做的讨论区测算。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>波涛滚滚WAVE：全年 350</strong>
+            <span
+              >高于实际 41.32 亿；同文另给“极端情形 320 亿”，距离实际 11.32
+              亿。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>JIANGYQ长江万里：机构区间 200-410</strong>
+            <span
+              >实际落在区间内；该帖同时列 DeepSeek
+              580-640，因与机构口径差异过大，仅作为模型参考。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>铜板二代1912：机构区间 290-310</strong>
+            <span
+              >实际 308.68
+              亿落在区间内，接近上沿；原帖按乐观、中性、悲观机构口径拆分。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>阅研价投：隐含全年约 340</strong>
+            <span
+              >原文直接给四季度 80-85 亿、股息约 170 亿；全年利润为按
+              50%分红率倒推的隐含值。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>阿怪2015：机构区间 271.83-323.43</strong>
+            <span
+              >实际落在区间内，高于机构均值 302.44 亿约 6.24
+              亿；属于研报口径汇总样本。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>弗兰克的鱼：Q4 50-57.07 / 全年 320-330</strong>
+            <span
+              >Q4 低于区间下沿 12.01 亿，全年低于区间下沿 11.32 亿；为 CCFI
+              与利润回归测算。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>czy710：全年约 320</strong>
+            <span
+              >高于实际 11.32 亿；原帖用 EV 对比法估算 2025
+              年利润和维持性自由现金流。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>不以涨乐：全年可能低于 300</strong>
+            <span
+              >实际高于 300 亿约 8.68
+              亿；此条更偏风险判断，不是精确点预测。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>二哥价值投机：全年 302.46-308.20 / Q4 34.3</strong>
+            <span
+              >全年实际仅高于区间上沿 0.48 亿；倒推 Q4 低 3.69
+              亿，是目前较贴近的全年口径。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>泽潼复股利：全年 260</strong>
+            <span
+              >低于实际 48.68 亿；属于 2024 业绩预告后的全年方向性判断。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>丁菲特：全年不低于 400 / Q4 40-50</strong>
+            <span
+              >全年下限偏高至少 91.32 亿；Q4 区间下沿高于实际 2.01
+              亿，两个口径已合并到同一用户行。</span
+            >
+          </div>
+          <div class="forecast-card">
+            <strong>雪雪小水手：全年 350-360</strong>
+            <span
+              >明确写为 AI 预测，偏高约 41.32-51.32 亿，作为 AI
+              样本而非人工判断样本。</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">完整明细与出处</h2>
+          <p class="section-note">
+            “+”代表下限，“区间”保留原帖表达；空白表示该样本没有预测该季度。
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控2025年雪球利润预测样本完整明细
+            </caption>
+            <colgroup>
+              <col class="col-user" />
+              <col class="col-date" />
+              <col class="col-type" />
+              <col class="col-quarter" />
+              <col class="col-quarter" />
+              <col class="col-quarter" />
+              <col class="col-quarter" />
+              <col class="col-half" />
+              <col class="col-half" />
+              <col class="col-year" />
+              <col class="col-note" />
+              <col class="col-source" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">用户</th>
+                <th scope="col">日期</th>
+                <th scope="col">口径</th>
+                <th scope="col">Q1</th>
+                <th scope="col">Q2</th>
+                <th scope="col">Q3</th>
+                <th scope="col">Q4</th>
+                <th scope="col">H1</th>
+                <th scope="col">H2</th>
+                <th scope="col">全年</th>
+                <th scope="col">备注</th>
+                <th scope="col">出处链接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="name-cell">Terry_JW</td>
+                <td>2026-02-13</td>
+                <td>最终口径汇总</td>
+                <td class="range-cell">100+</td>
+                <td class="range-cell">70-80</td>
+                <td class="range-cell">100+</td>
+                <td class="num-cell">50</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  按最后可核预测汇总：Q1 100+、Q2 70-80、Q3 100+、Q4
+                  50。2026-03-20 年报后长文为事后复盘，未作为预测入库。
+                </td>
+                <td class="url-cell">
+                  Q1:
+                  <a href="https://xueqiu.com/6254064333/328431344"
+                    >https://xueqiu.com/6254064333/328431344</a
+                  ><br />
+                  Q2:
+                  <a href="https://xueqiu.com/6254064333/346467103"
+                    >https://xueqiu.com/6254064333/346467103</a
+                  ><br />
+                  Q3:
+                  <a href="https://news2.gorich.com.tw/news?key=&n=56303405"
+                    >https://news2.gorich.com.tw/news?key=&n=56303405</a
+                  ><br />
+                  Q4:
+                  <a href="https://xueqiu.com/6254064333/375054147"
+                    >https://xueqiu.com/6254064333/375054147</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">树上的男爵Ray</td>
+                <td>2025-03-22</td>
+                <td>季度+全年</td>
+                <td class="num-cell">70</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">280</td>
+                <td class="note-cell">
+                  按 Q4 环比下跌 30% 推 Q1 约 70 亿；按 CCFI 企稳假设推全年 280
+                  亿。
+                </td>
+                <td class="url-cell">
+                  Q1/FY:
+                  <a href="https://xueqiu.com/S/SH601919/328420881"
+                    >https://xueqiu.com/S/SH601919/328420881</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">波涛滚滚WAVE</td>
+                <td>2025-04-06</td>
+                <td>季度+全年</td>
+                <td class="num-cell">100</td>
+                <td class="num-cell">72</td>
+                <td class="num-cell">72</td>
+                <td class="num-cell">72</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">350</td>
+                <td class="note-cell">
+                  预计 Q1 100 亿，之后每季 72 亿；另给极端情形 320 亿。
+                </td>
+                <td class="url-cell">
+                  Q1-Q4/FY:
+                  <a href="https://xueqiu.com/9336878545/330385922"
+                    >https://xueqiu.com/9336878545/330385922</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">ArthasYe</td>
+                <td>2025-04-11</td>
+                <td>季度</td>
+                <td class="num-cell">123</td>
+                <td class="num-cell">81</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  称 2 月修正 Q1 为 123 亿；文末预测 Q2 净利润 81 亿。
+                </td>
+                <td class="url-cell">
+                  Q1/Q2:
+                  <a href="https://xueqiu.com/9827277793/331389679"
+                    >https://xueqiu.com/9827277793/331389679</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">南京天空</td>
+                <td>2025-04-25</td>
+                <td>H1/H2+全年</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">160</td>
+                <td class="num-cell">100</td>
+                <td class="num-cell">260</td>
+                <td class="note-cell">
+                  毛估 H1 160、H2 100、全年 260；原文提示仅供毛估。
+                </td>
+                <td class="url-cell">
+                  H1/H2/FY:
+                  <a href="https://xueqiu.com/9071834560/333119043"
+                    >https://xueqiu.com/9071834560/333119043</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">莫伊露</td>
+                <td>2025-07-04</td>
+                <td>季度前瞻</td>
+                <td class="empty">-</td>
+                <td class="num-cell">75</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  转发朝阳永续季度业绩前瞻：预测二季度净利润 75.00 亿。
+                </td>
+                <td class="url-cell">
+                  Q2:
+                  <a href="https://xueqiu.com/9843099938/341334356"
+                    >https://xueqiu.com/9843099938/341334356</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">大大的幸运馅饼8</td>
+                <td>2025-07-05</td>
+                <td>评论预测</td>
+                <td class="empty">-</td>
+                <td class="num-cell">65</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  评论判断 Q2 业绩应与 2024Q1 大差不大，归母约 65 亿。
+                </td>
+                <td class="url-cell">
+                  Q2:
+                  <a href="https://xueqiu.com/9843099938/341334356"
+                    >https://xueqiu.com/9843099938/341334356</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">高贤的金融小蘑菇</td>
+                <td>2025-07-05</td>
+                <td>评论区间</td>
+                <td class="empty">-</td>
+                <td class="range-cell">60-80</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  评论称二季度 75 亿为中性偏好，此前估计 60-80 亿左右。
+                </td>
+                <td class="url-cell">
+                  Q2:
+                  <a href="https://xueqiu.com/9843099938/341334356"
+                    >https://xueqiu.com/9843099938/341334356</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">JIANGYQ长江万里</td>
+                <td>2025-08-09</td>
+                <td>机构汇总</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">200-410</td>
+                <td class="note-cell">
+                  汇总多家机构/模型：国金 200、华创 251.42、机构均值 263、中金
+                  270.95、浙商 410.86；DeepSeek 580-640 未计入主区间。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/9976471018/346239081"
+                    >https://xueqiu.com/9976471018/346239081</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">铜板二代1912</td>
+                <td>2025-12-05</td>
+                <td>机构汇总</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">290-310</td>
+                <td class="note-cell">
+                  称机构普遍预测 2025 年归母净利润约 290-310
+                  亿，并拆分乐观、中性、悲观三类口径。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/1785441490/364734773"
+                    >https://xueqiu.com/1785441490/364734773</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">阅研价投</td>
+                <td>2025-12-21</td>
+                <td>季度+全年隐含</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">80-85</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">约340</td>
+                <td class="note-cell">
+                  全年为按 170 亿股息、50%支付率倒推的隐含口径。
+                </td>
+                <td class="url-cell">
+                  Q4/FY:
+                  <a href="https://xueqiu.com/3240115722/366989177"
+                    >https://xueqiu.com/3240115722/366989177</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">Captain-Nemo船长</td>
+                <td>2026-01-09</td>
+                <td>季度区间</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">35-41</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="note-cell">
+                  回顾称一月初预测 Q4 为 38 亿上下 3 亿；未定位原帖。
+                </td>
+                <td class="url-cell">
+                  Q4:
+                  <a href="https://xueqiu.com/Captain_Nemo"
+                    >https://xueqiu.com/Captain_Nemo</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">阿怪2015</td>
+                <td>2026-01-18</td>
+                <td>机构汇总</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">271.83-323.43</td>
+                <td class="note-cell">
+                  汇总近六个月 7 家机构研报：最高 323.43、最低 271.83、均值
+                  302.44；另列国金上调至 321 亿。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/9081465327/371579133"
+                    >https://xueqiu.com/9081465327/371579133</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">弗兰克的鱼</td>
+                <td>2026-02</td>
+                <td>回归测算</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">50-57.07</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">320-330</td>
+                <td class="note-cell">
+                  用 2024-2025 已公布季度 CCFI 均值与季度利润回归，估算 Q4
+                  57.07、全年 326.71；另一角度算 Q4 约 50。
+                </td>
+                <td class="url-cell">
+                  Q4/FY:
+                  <a href="https://xueqiu.com/3591894784/374295361"
+                    >https://xueqiu.com/3591894784/374295361</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">czy710</td>
+                <td>2026-02-07</td>
+                <td>EV测算</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">320</td>
+                <td class="note-cell">
+                  与中海油 EV 值比较，预计中远海控 2025 年实现利润约 320
+                  亿，并估算维持性自由现金流约 320 亿。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/6308001210/375318561"
+                    >https://xueqiu.com/6308001210/375318561</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">不以涨乐</td>
+                <td>2026-02</td>
+                <td>风险判断</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">&lt;300?</td>
+                <td class="note-cell">
+                  判断市场一致预期约 350-380 亿，但 Q4 若延续颓势，全年可能低于
+                  300 亿；此为风险判断，非精确点预测。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/1047499888/376612025"
+                    >https://xueqiu.com/1047499888/376612025</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">二哥价值投机</td>
+                <td>2026-02-17</td>
+                <td>全年预测</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">34.3</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">302.46-308.20</td>
+                <td class="note-cell">
+                  预测 2025 年归母净利润 302.46-308.20 亿，按前三季度 270.70
+                  亿倒推 Q4 约 34.3 亿。
+                </td>
+                <td class="url-cell">
+                  Q4/FY:
+                  <a href="https://xueqiu.com/5707193182/376359144"
+                    >https://xueqiu.com/5707193182/376359144</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">丁菲特</td>
+                <td>2026-03-12</td>
+                <td>最终口径汇总</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">40-50</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">400+</td>
+                <td class="note-cell">
+                  合并为一条用户级口径：2025-01-11 评论认为全年不低于 400
+                  亿；2026-03-12 年报前判断 Q4 约 40-50 亿。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/5916362637/320160680"
+                    >https://xueqiu.com/5916362637/320160680</a
+                  ><br />
+                  Q4:
+                  <a href="https://xueqiu.com/2562702674/379214384"
+                    >https://xueqiu.com/2562702674/379214384</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">雪雪小水手</td>
+                <td>2026-03-12</td>
+                <td>AI推演</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">80-90</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="range-cell">350-360</td>
+                <td class="note-cell">明确为 AI 预测，Q4 与全年均显著偏高。</td>
+                <td class="url-cell">
+                  Q4/FY:
+                  <a href="https://xueqiu.com/5515938112/379214483"
+                    >https://xueqiu.com/5515938112/379214483</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="name-cell">泽潼复股利</td>
+                <td>2025-01-11</td>
+                <td>全年</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="empty">-</td>
+                <td class="num-cell">260</td>
+                <td class="note-cell">
+                  2024 年业绩预告后预测 2025 年净利润 260 亿。
+                </td>
+                <td class="url-cell">
+                  FY:
+                  <a href="https://xueqiu.com/5916362637/320160680"
+                    >https://xueqiu.com/5916362637/320160680</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="footnotes">
+          <li>
+            数据来源：雪球公开搜索结果、可访问的雪球页面、第三方镜像页面，以及本地
+            2025 年报季度利润 CSV。
+          </li>
+          <li>
+            机构汇总、AI
+            推演、回归测算与个人预测分开标注；机构汇总按原帖展示的公开区间入表，不视为发帖人本人单点预测。
+          </li>
+          <li>
+            未纳入：只有复盘没有事前数字的帖子、无法确认中远海控利润口径的帖子、以及明显由财报后结果反推的内容。
+          </li>
+          <li>
+            局限：雪球用户主页动态不一定被搜索引擎完整索引，部分页面存在登录限制；此表是公开可检索样本，不代表全站完整统计。
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script src="theme.js"></script>
+  </body>
+</html>

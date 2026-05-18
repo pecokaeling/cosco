@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控 CCFI 分红敏感性表</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 */
+      .sheet {
+        width: min(1080px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 28px 28px 36px;
+      }
+      .table-wrap {
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 8px 10px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--blue-soft);
+        font-weight: 800;
+        white-space: nowrap;
+        font-size: 12px;
+      }
+      .section {
+        margin-top: 22px;
+      }
+      .section-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 0 0 12px;
+      }
+      .takeaway {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        min-height: 100px;
+      }
+      .takeaway strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: var(--navy);
+      }
+      .takeaway p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+      .footer {
+        margin-top: 18px;
+        padding: 14px 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+    <main id="main" class="sheet">
+      <section class="hero">
+        <p class="kicker">
+          根据手写表整理｜中远海控 CCFI、盈利与分红收益率敏感性
+        </p>
+        <h1>CCFI 越过 1700 后，20元股价下的分红弹性会变得很直观</h1>
+        <p class="lede">
+          表格按手写图口径整理：以 CCFI 情景估算年净利、每股收益，再分别按 50%
+          和 70% 分红比例计算每股股息； 股息率统一按 20 元股价测算。
+        </p>
+        <div class="metrics">
+          <div class="metric">
+            <span>股价假设</span>
+            <strong>20元</strong>
+            <small>用于计算静态股息率</small>
+          </div>
+          <div class="metric">
+            <span>CCFI区间</span>
+            <strong>950-2500</strong>
+            <small>对应年净利 240-960 亿</small>
+          </div>
+          <div class="metric">
+            <span>70%分红率区间</span>
+            <strong>5.25%-21%</strong>
+            <small>按20元股价计算</small>
+          </div>
+          <div class="metric">
+            <span>关键观察点</span>
+            <strong>1740+</strong>
+            <small>70%分红股息率约14%起</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">70%分红情景下的股息率斜率</h2>
+          <p class="section-note">
+            横向条形展示 70% 分红比例下，每股股息对应 20 元股价的股息率。
+          </p>
+        </div>
+        <div class="chart">
+          <div class="chart-row">
+            <div class="label">CCFI 950</div>
+            <div class="profit">240亿</div>
+            <div class="track"><div class="bar" style="width: 25%"></div></div>
+            <div class="yield">5.25%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1100</div>
+            <div class="profit">320亿</div>
+            <div class="track">
+              <div class="bar" style="width: 33.3%"></div>
+            </div>
+            <div class="yield">7.00%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1260</div>
+            <div class="profit">400亿</div>
+            <div class="track">
+              <div class="bar" style="width: 41.7%"></div>
+            </div>
+            <div class="yield">8.75%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1420</div>
+            <div class="profit">480亿</div>
+            <div class="track"><div class="bar" style="width: 50%"></div></div>
+            <div class="yield">10.50%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1580</div>
+            <div class="profit">560亿</div>
+            <div class="track">
+              <div class="bar" style="width: 58.3%"></div>
+            </div>
+            <div class="yield">12.25%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1740</div>
+            <div class="profit">640亿</div>
+            <div class="track">
+              <div class="bar" style="width: 66.7%"></div>
+            </div>
+            <div class="yield">14.00%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 1900</div>
+            <div class="profit">720亿</div>
+            <div class="track"><div class="bar" style="width: 75%"></div></div>
+            <div class="yield">15.75%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 2100</div>
+            <div class="profit">800亿</div>
+            <div class="track">
+              <div class="bar" style="width: 83.3%"></div>
+            </div>
+            <div class="yield">17.50%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 2300</div>
+            <div class="profit">880亿</div>
+            <div class="track">
+              <div class="bar" style="width: 91.7%"></div>
+            </div>
+            <div class="yield">19.25%</div>
+          </div>
+          <div class="chart-row">
+            <div class="label">CCFI 2500</div>
+            <div class="profit">960亿</div>
+            <div class="track"><div class="bar" style="width: 100%"></div></div>
+            <div class="yield">21.00%</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">敏感性明细表</h2>
+          <p class="section-note">
+            每股股息 = EPS × 分红比例；股息率 = 每股股息 ÷ 20元股价。
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控 CCFI 与股息敏感性明细表
+            </caption>
+            <colgroup>
+              <col class="col-ccfi" />
+              <col class="col-profit" />
+              <col class="col-eps" />
+              <col class="col-cash" />
+              <col class="col-cash" />
+              <col class="col-yield" />
+              <col class="col-yield" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">CCFI</th>
+                <th scope="col">年净利</th>
+                <th scope="col">EPS</th>
+                <th scope="col">50%股息</th>
+                <th scope="col">70%股息</th>
+                <th scope="col">50%股息率</th>
+                <th scope="col">70%股息率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>950</td>
+                <td>240亿</td>
+                <td>1.50元</td>
+                <td>0.75元</td>
+                <td>1.05元</td>
+                <td>3.75%</td>
+                <td>5.25%</td>
+              </tr>
+              <tr>
+                <td>1100</td>
+                <td>320亿</td>
+                <td>2.00元</td>
+                <td>1.00元</td>
+                <td>1.40元</td>
+                <td>5.00%</td>
+                <td>7.00%</td>
+              </tr>
+              <tr>
+                <td>1260</td>
+                <td>400亿</td>
+                <td>2.50元</td>
+                <td>1.25元</td>
+                <td>1.75元</td>
+                <td>6.25%</td>
+                <td>8.75%</td>
+              </tr>
+              <tr>
+                <td>1420</td>
+                <td>480亿</td>
+                <td>3.00元</td>
+                <td>1.50元</td>
+                <td>2.10元</td>
+                <td>7.50%</td>
+                <td>10.50%</td>
+              </tr>
+              <tr>
+                <td>1580</td>
+                <td>560亿</td>
+                <td>3.50元</td>
+                <td>1.75元</td>
+                <td>2.45元</td>
+                <td>8.75%</td>
+                <td>12.25%</td>
+              </tr>
+              <tr class="strong-row">
+                <td>1740 <span class="pill">关键点</span></td>
+                <td>640亿</td>
+                <td>4.00元</td>
+                <td>2.00元</td>
+                <td>2.80元</td>
+                <td>10.00%</td>
+                <td>14.00%</td>
+              </tr>
+              <tr>
+                <td>1900</td>
+                <td>720亿</td>
+                <td>4.50元</td>
+                <td>2.25元</td>
+                <td>3.15元</td>
+                <td>11.25%</td>
+                <td>15.75%</td>
+              </tr>
+              <tr>
+                <td>2100</td>
+                <td>800亿</td>
+                <td>5.00元</td>
+                <td>2.50元</td>
+                <td>3.50元</td>
+                <td>12.50%</td>
+                <td>17.50%</td>
+              </tr>
+              <tr>
+                <td>2300</td>
+                <td>880亿</td>
+                <td>5.50元</td>
+                <td>2.75元</td>
+                <td>3.85元</td>
+                <td>13.75%</td>
+                <td>19.25%</td>
+              </tr>
+              <tr>
+                <td>2500</td>
+                <td>960亿</td>
+                <td>6.00元</td>
+                <td>3.00元</td>
+                <td>4.20元</td>
+                <td>15.00%</td>
+                <td>21.00%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">读表结论</h2>
+        <div class="takeaways">
+          <div class="takeaway">
+            <strong>1. 分红收益率对利润很敏感</strong>
+            <p>
+              在20元股价假设下，EPS每提升0.5元，70%分红股息率约提升1.75个百分点。
+            </p>
+          </div>
+          <div class="takeaway">
+            <strong>2. 1740是一个明显台阶</strong>
+            <p>
+              当CCFI对应年净利约640亿、EPS约4元时，70%分红情景下股息率约14%。
+            </p>
+          </div>
+          <div class="takeaway">
+            <strong>3. 高景气下弹性很夸张</strong>
+            <p>若CCFI达到2300-2500区间，70%分红对应股息率约19.25%-21%。</p>
+          </div>
+        </div>
+        <p class="footer">
+          说明：本页根据用户提供的手写图整理，年净利、EPS、分红比例与20元股价均为情景假设，不构成投资建议。
+          若后续需要严谨发布，可再补充股份数、A/H股股价差异、税后股息率与实际派息政策约束。
+        </p>
+      </section>
+    </main>
+    <script src="theme.js"></script>
+  </body>
+</html>

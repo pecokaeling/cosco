@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控价值线 · 601919</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* ===== 页面专有微调 ===== */
+      .vl-foot b {
+        color: var(--ink);
+      }
+      .value-line-table {
+        margin-bottom: 16px;
+      }
+      @media (max-width: 640px) {
+        .vl-foot {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <a class="back" href="index.html">← 新版归档</a>
+          <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" style="padding: 24px 0 36px">
+      <!-- Hero 头部 -->
+      <div class="hero-value">
+        <div class="stock-code">601919.SH / 01919.HK</div>
+        <h1>中远海控价值线</h1>
+        <div class="asof">编制日期 2026/05/08 · 2025 年报口径</div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span>PE</span><strong class="hl">7.05</strong
+            ><span class="hl-sub">静态</span>
+          </div>
+          <div class="hero-metric">
+            <span>PB</span><strong class="hl">0.93</strong
+            ><span class="hl-sub">静态</span>
+          </div>
+          <div class="hero-metric">
+            <span>最新收入</span><strong class="hl">2,195.0 亿</strong
+            ><span class="hl-sub">亿元</span>
+          </div>
+          <div class="hero-metric">
+            <span>最新归母净利</span><strong class="hl">308.7 亿</strong
+            ><span class="hl-sub">亿元</span>
+          </div>
+          <div class="hero-metric">
+            <span>最新 ROE</span><strong class="hl">13.2%</strong
+            ><span class="hl-sub">2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Read -->
+      <div class="quick-read">
+        <div class="qr-card">
+          <span class="qr-label">营业收入</span>
+          <strong class="qr-value">2,195.0 亿</strong>
+          <span class="qr-note">同比 -6.1% · 2017-2025 复合 11.7%</span>
+        </div>
+        <div class="qr-card">
+          <span class="qr-label">归母净利润</span>
+          <strong class="qr-value">308.7 亿</strong>
+          <span class="qr-note">同比 -37.1% · 峰值 2022 年 1,096.0 亿</span>
+        </div>
+        <div class="qr-card">
+          <span class="qr-label">经营现金流</span>
+          <strong class="qr-value">455.5 亿</strong>
+          <span class="qr-note">CFO/净利 1.48x</span>
+        </div>
+        <div class="qr-card">
+          <span class="qr-label">资本结构</span>
+          <strong class="qr-value">48.0%</strong>
+          <span class="qr-note">权益/资产 · 总资产 4,837.6 亿</span>
+        </div>
+      </div>
+
+      <!-- 主内容 -->
+      <div class="vl-layout">
+        <div class="vl-left">
+          <!-- 核心数据表 -->
+          <div class="table-wrap value-line-table">
+            <table class="vl-table">
+              <caption class="sr-only">
+                中远海控 2017-2025 核心财务数据
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">年度</th>
+                  <th scope="col">2017</th>
+                  <th scope="col">2018</th>
+                  <th scope="col">2019</th>
+                  <th scope="col">2020</th>
+                  <th scope="col">2021</th>
+                  <th scope="col">2022</th>
+                  <th scope="col">2023</th>
+                  <th scope="col">2024</th>
+                  <th scope="col">2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">营业收入（亿元）</th>
+                  <td>904.6</td>
+                  <td>1,208.3</td>
+                  <td>1,510.6</td>
+                  <td>1,712.6</td>
+                  <td>3,336.9</td>
+                  <td>3,910.6</td>
+                  <td>1,754.5</td>
+                  <td>2,338.6</td>
+                  <td>2,195.0</td>
+                </tr>
+                <tr>
+                  <th scope="row">归母净利润（亿元）</th>
+                  <td>26.6</td>
+                  <td>12.3</td>
+                  <td>67.6</td>
+                  <td>99.3</td>
+                  <td>893.0</td>
+                  <td>1,096.0</td>
+                  <td>238.6</td>
+                  <td>491.0</td>
+                  <td>308.7</td>
+                </tr>
+                <tr>
+                  <th scope="row">经营现金流（亿元）</th>
+                  <td>70.9</td>
+                  <td>81.3</td>
+                  <td>212.0</td>
+                  <td>450.3</td>
+                  <td>1,709.5</td>
+                  <td>1,968.0</td>
+                  <td>226.1</td>
+                  <td>693.1</td>
+                  <td>455.5</td>
+                </tr>
+                <tr>
+                  <th scope="row">销售净利率</th>
+                  <td>2.9%</td>
+                  <td>1.0%</td>
+                  <td>4.5%</td>
+                  <td>5.8%</td>
+                  <td>26.8%</td>
+                  <td>28.0%</td>
+                  <td>13.6%</td>
+                  <td>21.0%</td>
+                  <td>14.1%</td>
+                </tr>
+                <tr>
+                  <th scope="row">净资产收益率 ROE</th>
+                  <td>13.8%</td>
+                  <td>5.5%</td>
+                  <td>21.6%</td>
+                  <td>25.1%</td>
+                  <td>101.1%</td>
+                  <td>59.6%</td>
+                  <td>11.8%</td>
+                  <td>22.6%</td>
+                  <td>13.2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">每股收益 EPS（元）</th>
+                  <td>0.26</td>
+                  <td>0.12</td>
+                  <td>0.56</td>
+                  <td>0.81</td>
+                  <td>5.59</td>
+                  <td>6.83</td>
+                  <td>1.48</td>
+                  <td>3.08</td>
+                  <td>1.99</td>
+                </tr>
+                <tr>
+                  <th scope="row">每股净资产（元）</th>
+                  <td>2.02</td>
+                  <td>2.24</td>
+                  <td>2.89</td>
+                  <td>3.58</td>
+                  <td>8.31</td>
+                  <td>12.46</td>
+                  <td>12.21</td>
+                  <td>14.70</td>
+                  <td>15.10</td>
+                </tr>
+                <tr>
+                  <th scope="row">总资产（亿元）</th>
+                  <td>1,331.9</td>
+                  <td>2,281.4</td>
+                  <td>2,622.2</td>
+                  <td>2,719.3</td>
+                  <td>4,136.7</td>
+                  <td>5,117.8</td>
+                  <td>4,624.3</td>
+                  <td>4,974.7</td>
+                  <td>4,837.6</td>
+                </tr>
+                <tr>
+                  <th scope="row">归母权益（亿元）</th>
+                  <td>206.7</td>
+                  <td>228.9</td>
+                  <td>353.6</td>
+                  <td>439.1</td>
+                  <td>1,330.9</td>
+                  <td>2,003.8</td>
+                  <td>1,961.2</td>
+                  <td>2,346.7</td>
+                  <td>2,322.7</td>
+                </tr>
+                <tr>
+                  <th scope="row">权益/资产</th>
+                  <td>15.5%</td>
+                  <td>10.0%</td>
+                  <td>13.5%</td>
+                  <td>16.1%</td>
+                  <td>32.2%</td>
+                  <td>39.2%</td>
+                  <td>42.4%</td>
+                  <td>47.2%</td>
+                  <td>48.0%</td>
+                </tr>
+                <tr>
+                  <th scope="row">航运毛利率</th>
+                  <td>7.4%</td>
+                  <td>6.8%</td>
+                  <td>9.3%</td>
+                  <td>13.6%</td>
+                  <td>42.3%</td>
+                  <td>44.3%</td>
+                  <td>15.2%</td>
+                  <td>29.2%</td>
+                  <td>19.4%</td>
+                </tr>
+                <tr>
+                  <th scope="row">CCFI 均值（点）</th>
+                  <td>820.00</td>
+                  <td>818.00</td>
+                  <td>824.00</td>
+                  <td>984.40</td>
+                  <td>2,615.54</td>
+                  <td>2,792.14</td>
+                  <td>937.29</td>
+                  <td>1,550.59</td>
+                  <td>1,197.60</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 趋势图 -->
+          <div class="chart-section">
+            <h3>收入、归母净利润、经营现金流 &amp; CCFI 均值趋势</h3>
+            <svg viewBox="0 0 900 300" role="img">
+              <line x1="62" y1="22.0" x2="838" y2="22.0" class="grid" />
+              <text x="56" y="26.0" text-anchor="end" class="axis">4378</text>
+              <line x1="62" y1="82.0" x2="838" y2="82.0" class="grid" />
+              <text x="56" y="86.0" text-anchor="end" class="axis">3284</text>
+              <line x1="62" y1="142.0" x2="838" y2="142.0" class="grid" />
+              <text x="56" y="146.0" text-anchor="end" class="axis">2190</text>
+              <line x1="62" y1="202.0" x2="838" y2="202.0" class="grid" />
+              <text x="56" y="206.0" text-anchor="end" class="axis">1096</text>
+              <line x1="62" y1="262.0" x2="838" y2="262.0" class="grid" />
+              <text x="56" y="266.0" text-anchor="end" class="axis">3</text>
+              <text x="62" y="292" text-anchor="middle" class="axis">2017</text>
+              <text x="159" y="292" text-anchor="middle" class="axis">
+                2018
+              </text>
+              <text x="256" y="292" text-anchor="middle" class="axis">
+                2019
+              </text>
+              <text x="353" y="292" text-anchor="middle" class="axis">
+                2020
+              </text>
+              <text x="450" y="292" text-anchor="middle" class="axis">
+                2021
+              </text>
+              <text x="547" y="292" text-anchor="middle" class="axis">
+                2022
+              </text>
+              <text x="644" y="292" text-anchor="middle" class="axis">
+                2023
+              </text>
+              <text x="741" y="292" text-anchor="middle" class="axis">
+                2024
+              </text>
+              <text x="838" y="292" text-anchor="middle" class="axis">
+                2025
+              </text>
+              <polygon
+                fill="rgba(30,79,120,0.08)"
+                points="62,204.4 159,199.6 256,168.0 353,155.6 450,49.4 547,23.7 644,152.6 741,99.3 838,113.0"
+              />
+              <polyline
+                fill="none"
+                stroke="#1e4f78"
+                stroke-width="2.5"
+                points="62,204.4 159,199.6 256,168.0 353,155.6 450,49.4 547,23.7 644,152.6 741,99.3 838,113.0"
+              />
+              <polyline
+                fill="none"
+                stroke="#0f766e"
+                stroke-width="2.5"
+                stroke-dasharray="5 3"
+                points="62,262.4 159,271.0 256,244.7 353,230.6 450,23.1 547,1.2 644,204.9 741,110.2 838,182.2"
+              />
+              <polyline
+                fill="none"
+                stroke="#16a34a"
+                stroke-width="2"
+                stroke-dasharray="3 4"
+                points="62,253.6 159,249.9 256,210.7 353,178.9 450,91.9 547,81.5 644,240.0 741,141.8 838,185.8"
+              />
+              <polyline
+                fill="none"
+                stroke="#dc2626"
+                stroke-width="1.5"
+                stroke-dasharray="2 3"
+                points="62,256.0 159,256.3 256,255.5 353,245.4 450,149.5 547,136.5 644,249.8 741,207.7 838,235.7"
+              />
+            </svg>
+            <div class="legend">
+              <span class="legend-item"
+                ><i style="background: #1e4f78"></i>营业收入</span
+              >
+              <span class="legend-item"
+                ><i style="background: #0f766e"></i>归母净利润</span
+              >
+              <span class="legend-item"
+                ><i style="background: #16a34a"></i>经营现金流</span
+              >
+              <span class="legend-item"
+                ><i style="background: #dc2626"></i>CCFI 均值</span
+              >
+            </div>
+          </div>
+
+          <!-- A股估值带 -->
+          <div class="chart-section">
+            <h3>A 股估值带（601919.SH）</h3>
+            <div class="table-wrap">
+              <table class="vl-table">
+                <caption class="sr-only">
+                  中远海控 A 股 2017-2025 估值带
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">年度</th>
+                    <th scope="col">最低价</th>
+                    <th scope="col">最高价</th>
+                    <th scope="col">平均收盘价</th>
+                    <th scope="col">PE 区间</th>
+                    <th scope="col">平均 PE</th>
+                    <th scope="col">PB 区间</th>
+                    <th scope="col">平均 PB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2017</th>
+                    <td>5.01</td>
+                    <td>8.52</td>
+                    <td>6.45</td>
+                    <td>19.27x - 32.77x</td>
+                    <td>24.82x</td>
+                    <td>2.48x - 4.22x</td>
+                    <td>3.19x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2018</th>
+                    <td>3.33</td>
+                    <td>7.48</td>
+                    <td>5.10</td>
+                    <td>27.75x - 62.33x</td>
+                    <td>42.53x</td>
+                    <td>1.49x - 3.34x</td>
+                    <td>2.28x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2019</th>
+                    <td>4.02</td>
+                    <td>6.58</td>
+                    <td>4.93</td>
+                    <td>7.18x - 11.75x</td>
+                    <td>8.81x</td>
+                    <td>1.39x - 2.28x</td>
+                    <td>1.71x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2020</th>
+                    <td>3.14</td>
+                    <td>12.65</td>
+                    <td>5.37</td>
+                    <td>3.88x - 15.62x</td>
+                    <td>6.63x</td>
+                    <td>0.88x - 3.53x</td>
+                    <td>1.50x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2021</th>
+                    <td>9.59</td>
+                    <td>33.40</td>
+                    <td>18.07</td>
+                    <td>1.72x - 5.97x</td>
+                    <td>3.23x</td>
+                    <td>1.15x - 4.02x</td>
+                    <td>2.17x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2022</th>
+                    <td>10.13</td>
+                    <td>19.93</td>
+                    <td>14.18</td>
+                    <td>1.48x - 2.92x</td>
+                    <td>2.08x</td>
+                    <td>0.81x - 1.60x</td>
+                    <td>1.14x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2023</th>
+                    <td>9.30</td>
+                    <td>11.73</td>
+                    <td>10.31</td>
+                    <td>6.28x - 7.93x</td>
+                    <td>6.96x</td>
+                    <td>0.76x - 0.96x</td>
+                    <td>0.84x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2024</th>
+                    <td>9.21</td>
+                    <td>17.58</td>
+                    <td>12.87</td>
+                    <td>2.99x - 5.71x</td>
+                    <td>4.18x</td>
+                    <td>0.63x - 1.20x</td>
+                    <td>0.88x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2025</th>
+                    <td>12.74</td>
+                    <td>16.89</td>
+                    <td>15.00</td>
+                    <td>6.40x - 8.49x</td>
+                    <td>7.54x</td>
+                    <td>0.84x - 1.12x</td>
+                    <td>0.99x</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <aside class="vl-right">
+          <!-- 年均增长率 -->
+          <div class="vl-block">
+            <div class="vl-block-title">年均增长率</div>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">
+                  中远海控年均增长率
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">项目</th>
+                    <th scope="col">8年</th>
+                    <th scope="col">5年</th>
+                    <th scope="col">3年</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">营业收入</th>
+                    <td>11.7%</td>
+                    <td>5.1%</td>
+                    <td>-17.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">归母净利</th>
+                    <td>35.8%</td>
+                    <td>25.5%</td>
+                    <td>-34.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">经营现金流</th>
+                    <td>26.2%</td>
+                    <td>0.2%</td>
+                    <td>-38.6%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">归母权益</th>
+                    <td>35.3%</td>
+                    <td>39.5%</td>
+                    <td>5.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 每股分红 -->
+          <div class="vl-block">
+            <div class="vl-block-title">每股分红</div>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">
+                  中远海控每股分红
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">年度</th>
+                    <th scope="col">明细（元/股）</th>
+                    <th scope="col">合计</th>
+                    <th scope="col">分红率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2025</th>
+                    <td>年报预案0.44+中报0.56</td>
+                    <td>1.00</td>
+                    <td>50%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2024</th>
+                    <td>年报1.03+中报0.52</td>
+                    <td>1.55</td>
+                    <td>50%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2023</th>
+                    <td>年报0.23+中报0.51</td>
+                    <td>0.74</td>
+                    <td>50%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2022</th>
+                    <td>年报1.39+中报2.01</td>
+                    <td>3.40</td>
+                    <td>50%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2021</th>
+                    <td>年报0.87</td>
+                    <td>0.87</td>
+                    <td>15.6%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 回购并注销 -->
+          <div class="vl-block">
+            <div class="vl-block-title">回购并注销</div>
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">
+                  中远海控回购并注销情况
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">年度</th>
+                    <th scope="col">回购并注销股数</th>
+                    <th scope="col">金额（亿元）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2025</th>
+                    <td>A股1.52亿+H股3.61亿</td>
+                    <td>65.61</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2024</th>
+                    <td>A股0.92亿+H股2.08亿</td>
+                    <td>20.18</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2023</th>
+                    <td>A股0.60亿+H股1.55亿</td>
+                    <td>12.61</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">截至当前累计</th>
+                    <td>A股2.68亿+H股5.98亿</td>
+                    <td>98.40</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 估值摘要 -->
+          <div class="vl-block">
+            <div class="vl-block-title">估值摘要</div>
+            <div class="vl-memo">
+              <b>当前 A 股</b>2026/05/08 收盘 14.03 元；静态PE 7.05x、静态PB
+              0.93x，均按 2025 年报口径计算。
+            </div>
+            <div class="vl-memo">
+              <b>历史中枢</b>2017-2025 年平均PE中位数约 6.96x，平均PB中位数约
+              1.50x。当前 PE 接近中枢，PB 低于中枢。
+            </div>
+            <div class="vl-memo">
+              <b>怎么看</b>对中远海控这类周期股，PB 和历史估值带通常比单点 PE
+              更稳，更适合和当期运价、分红、回购并注销一起看。
+            </div>
+          </div>
+
+          <!-- 经营判断 -->
+          <div class="vl-block">
+            <div class="vl-block-title">经营判断</div>
+            <div class="vl-memo">
+              <b>利润主线</b>航运毛利率从 2022 年 44.3% 降至 2023 年 15.2%，2024
+              年修复至 29.2%，2025 年回落至 19.4%。利润波动主要由航运周期驱动。
+            </div>
+            <div class="vl-memo">
+              <b>股东回报</b>2021 年恢复现金分红；2023-2025 年分红率约
+              50%。CCFI均值与航运毛利率高度正相关。
+            </div>
+            <div class="vl-memo">
+              <b>主要风险</b
+              >全球贸易、运价、有效运力、地缘事件，新船交付导致供需再平衡。
+            </div>
+          </div>
+
+          <!-- 数据来源 -->
+          <div class="vl-block" style="border-bottom: none">
+            <div class="vl-block-title">数据来源</div>
+            <div class="vl-memo" style="font-size: 12px; line-height: 1.7">
+              核心财务数据：annual/2017.pdf p.5-6；2018.pdf p.6；2019.pdf
+              p.6；2020.pdf p.6-7；2021.pdf p.4-5；2022.pdf p.7；2023.pdf
+              p.7；2024.pdf p.7；2025.pdf p.7。<br /><br />分业务收入与毛利率：annual/2017.pdf
+              p.14；2018.pdf p.16；2019.pdf p.16；2020.pdf p.15；2021.pdf
+              p.10；2022.pdf p.17；2023.pdf p.17；2024.pdf p.17；2025.pdf
+              p.16。<br /><br />CCFI均值：2017-2021 年报披露；2022-2025
+              取自上海航运交易所年度均值。<br /><br />分红数据：东方财富股息分红记录，含年报+中报。<br /><br />回购数据：2023-2025
+              年年报及公司回购实施结果公告。
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 说明 -->
+      <div class="vl-foot">
+        <div><b>说明</b></div>
+        <div>
+          PE=7.05、PB=0.93 为 2026/05/08 A股收盘按 2025
+          年报口径计算。财务数据来自 <code>annual/</code> 年报；CCFI 2017-2021
+          年报披露，2022-2025
+          上海航运交易所。分红来自东方财富；回购模块按"截至当前已完成回购并注销"口径整理；A股估值带依据未复权历史价格与年报
+          EPS / 每股净资产估算。仅供个人研究，不构成投资建议。
+        </div>
+      </div>
+    </main>
+
+    <script src="theme.js"></script>
+  </body>
+</html>

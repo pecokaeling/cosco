@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控季度利润可视化</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 */
+      .section-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 10px;
+      }
+      .chart-note {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+      .source {
+        margin-top: 28px;
+        padding: 20px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+        border-top: 1px solid var(--line);
+      }
+      .source code {
+        background: var(--line);
+        padding: 0.15em 0.4em;
+        border-radius: 4px;
+        font-size: 0.875em;
+      }
+      .data-table th {
+        font-size: 13px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 8px 10px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--blue-soft);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .green {
+        color: var(--green);
+      }
+      .red {
+        color: var(--red);
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="kicker">Quarterly profit · 2017-2026Q1</p>
+          <h1>中远海控季度利润可视化</h1>
+          <p class="lede">
+            这一页把中远海控 2017
+            年以来的单季归母净利润按季度展开。它比年度利润更能看出航运周期的爬坡、峰值、回落和修复，也能直接观察
+            2026Q1 与 2025 年各季度的相对位置。
+          </p>
+
+          <div class="summary-grid">
+            <div class="metric">
+              <span>最新季度</span>
+              <strong>58.77 亿</strong>
+              <small>2026Q1，用户提供口径</small>
+            </div>
+            <div class="metric">
+              <span>2026Q1 同比</span>
+              <strong class="down">-49.7%</strong>
+              <small>2025Q1 为 116.95 亿</small>
+            </div>
+            <div class="metric">
+              <span>2026Q1 环比</span>
+              <strong class="up">+54.7%</strong>
+              <small>2025Q4 为 37.99 亿</small>
+            </div>
+            <div class="metric">
+              <span>单季峰值</span>
+              <strong>371.21 亿</strong>
+              <small>2022Q2，景气周期高点</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>单季归母净利润趋势</h2>
+            </div>
+            <div class="controls" aria-label="时间范围">
+              <button
+                class="seg"
+                type="button"
+                data-range="all"
+                aria-pressed="true"
+              >
+                全部
+              </button>
+              <button
+                class="seg"
+                type="button"
+                data-range="recent"
+                aria-pressed="false"
+              >
+                2023 以来
+              </button>
+              <button
+                class="seg"
+                type="button"
+                data-range="peak"
+                aria-pressed="false"
+              >
+                2021-2022 高景气
+              </button>
+              <button
+                class="seg"
+                type="button"
+                data-range="normal"
+                aria-pressed="false"
+              >
+                2017-2020
+              </button>
+            </div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="chart-meta">
+              <span id="rangeLabel">2017Q1-2026Q1 · 单位：亿元</span>
+              <div class="legend">
+                <span><i style="background: #1e4f78"></i>单季利润</span>
+                <span><i style="background: #b7791f"></i>高景气区间</span>
+                <span><i style="background: #a3483c"></i>亏损季度</span>
+              </div>
+            </div>
+            <div class="chart-shell">
+              <svg
+                id="profitChart"
+                viewBox="0 0 1120 430"
+                role="img"
+                aria-label="中远海控单季归母净利润趋势图"
+              ></svg>
+            </div>
+            <div class="chart-note">
+              注：2017-2025 年来自各年年报「分季度主要财务数据」；2026Q1
+              为用户提供的 58.77 亿元，后续可替换为一季报正式披露来源。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap grid-2">
+          <div class="panel">
+            <h3>季度热力图</h3>
+            <div
+              id="heatmap"
+              class="heatmap"
+              aria-label="按年度和季度展示归母净利润"
+            ></div>
+            <div class="chart-note">
+              颜色越深，单季利润越高；红色表示亏损。2026 年当前只填入 Q1。
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>读图要点</h3>
+            <div class="insight-list">
+              <div class="insight">
+                <b>周期峰值集中在 2021Q3-2022Q3。</b>这五个季度每季利润都超过
+                200 亿元，是真正改变资产负债表和分红能力的高景气窗口。
+              </div>
+              <div class="insight">
+                <b>2023 年进入回落区间。</b>2023Q4 单季仅 17.89
+                亿元，是高峰后利润弹性收缩最明显的位置。
+              </div>
+              <div class="insight">
+                <b>2024 年修复不均衡。</b>2024Q3 达 212.54 亿元，但 2025
+                年整体又回落，说明周期修复并不是线性过程。
+              </div>
+              <div class="insight">
+                <b>2026Q1 低于 2025Q1，但高于 2025Q4。</b
+                >从单季角度看，它更像周期低位后的观察点，而不是年度趋势结论。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>数据明细</h2>
+            <p>
+              按年度横向展开 Q1-Q4，更接近对话框里的表格形式。CSV 文件位于
+              <code>data/cosco_quarterly_profit.csv</code>。
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="quarter-detail">
+              <caption class="sr-only">
+                中远海控 2017-2026 季度归母净利润明细
+              </caption>
+              <colgroup>
+                <col class="year-col" />
+                <col class="q-col" />
+                <col class="q-col" />
+                <col class="q-col" />
+                <col class="q-col" />
+                <col class="total-col" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">年份</th>
+                  <th scope="col">Q1</th>
+                  <th scope="col">Q2</th>
+                  <th scope="col">Q3</th>
+                  <th scope="col">Q4</th>
+                  <th scope="col">全年合计</th>
+                </tr>
+              </thead>
+              <tbody id="detailRows"></tbody>
+            </table>
+          </div>
+          <div class="chart-note">
+            单位：亿元，归母净利润。2017-2025
+            年来自各年年报「分季度主要财务数据」；2026Q1
+            为用户提供值，待正式公告复核。
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap source">
+      数据来源：2017-2025 年来自 <code>annual/</code> 年报 PDF
+      中「分季度主要财务数据」；2026Q1
+      为用户提供值，暂未附正式公告页码。金额口径为归属于上市公司股东的净利润，单位为亿元人民币。仅供个人研究，不构成投资建议。
+    </footer>
+
+    <script>
+      const DATA = [
+        {
+          year: 2017,
+          quarter: "Q1",
+          value: 2.7,
+          source: "annual/2017.pdf p.6",
+        },
+        {
+          year: 2017,
+          quarter: "Q2",
+          value: 15.93,
+          source: "annual/2017.pdf p.6",
+        },
+        {
+          year: 2017,
+          quarter: "Q3",
+          value: 8.72,
+          source: "annual/2017.pdf p.6",
+        },
+        {
+          year: 2017,
+          quarter: "Q4",
+          value: -0.74,
+          source: "annual/2017.pdf p.6",
+        },
+        {
+          year: 2018,
+          quarter: "Q1",
+          value: 1.81,
+          source: "annual/2018.pdf p.7",
+        },
+        {
+          year: 2018,
+          quarter: "Q2",
+          value: -1.4,
+          source: "annual/2018.pdf p.7",
+        },
+        {
+          year: 2018,
+          quarter: "Q3",
+          value: 8.22,
+          source: "annual/2018.pdf p.7",
+        },
+        {
+          year: 2018,
+          quarter: "Q4",
+          value: 3.67,
+          source: "annual/2018.pdf p.7",
+        },
+        {
+          year: 2019,
+          quarter: "Q1",
+          value: 6.87,
+          source: "annual/2019.pdf p.7",
+        },
+        {
+          year: 2019,
+          quarter: "Q2",
+          value: 5.5,
+          source: "annual/2019.pdf p.7",
+        },
+        {
+          year: 2019,
+          quarter: "Q3",
+          value: 8.79,
+          source: "annual/2019.pdf p.7",
+        },
+        {
+          year: 2019,
+          quarter: "Q4",
+          value: 46.48,
+          source: "annual/2019.pdf p.7",
+        },
+        {
+          year: 2020,
+          quarter: "Q1",
+          value: 2.92,
+          source: "annual/2020.pdf p.8",
+        },
+        {
+          year: 2020,
+          quarter: "Q2",
+          value: 8.46,
+          source: "annual/2020.pdf p.8",
+        },
+        {
+          year: 2020,
+          quarter: "Q3",
+          value: 27.23,
+          source: "annual/2020.pdf p.8",
+        },
+        {
+          year: 2020,
+          quarter: "Q4",
+          value: 60.67,
+          source: "annual/2020.pdf p.8",
+        },
+        {
+          year: 2021,
+          quarter: "Q1",
+          value: 154.52,
+          source: "annual/2021.pdf p.7",
+        },
+        {
+          year: 2021,
+          quarter: "Q2",
+          value: 216.46,
+          source: "annual/2021.pdf p.7",
+        },
+        {
+          year: 2021,
+          quarter: "Q3",
+          value: 304.92,
+          source: "annual/2021.pdf p.7",
+        },
+        {
+          year: 2021,
+          quarter: "Q4",
+          value: 217.06,
+          source: "annual/2021.pdf p.7",
+        },
+        {
+          year: 2022,
+          quarter: "Q1",
+          value: 276.27,
+          source: "annual/2022.pdf p.8",
+        },
+        {
+          year: 2022,
+          quarter: "Q2",
+          value: 371.21,
+          source: "annual/2022.pdf p.8",
+        },
+        {
+          year: 2022,
+          quarter: "Q3",
+          value: 324.68,
+          source: "annual/2022.pdf p.8",
+        },
+        {
+          year: 2022,
+          quarter: "Q4",
+          value: 123.79,
+          source: "annual/2022.pdf p.8",
+        },
+        {
+          year: 2023,
+          quarter: "Q1",
+          value: 71.27,
+          source: "annual/2023.pdf p.8",
+        },
+        {
+          year: 2023,
+          quarter: "Q2",
+          value: 94.33,
+          source: "annual/2023.pdf p.8",
+        },
+        {
+          year: 2023,
+          quarter: "Q3",
+          value: 55.1,
+          source: "annual/2023.pdf p.8",
+        },
+        {
+          year: 2023,
+          quarter: "Q4",
+          value: 17.89,
+          source: "annual/2023.pdf p.8",
+        },
+        {
+          year: 2024,
+          quarter: "Q1",
+          value: 67.55,
+          source: "annual/2024.pdf p.8",
+        },
+        {
+          year: 2024,
+          quarter: "Q2",
+          value: 101.15,
+          source: "annual/2024.pdf p.8",
+        },
+        {
+          year: 2024,
+          quarter: "Q3",
+          value: 212.54,
+          source: "annual/2024.pdf p.8",
+        },
+        {
+          year: 2024,
+          quarter: "Q4",
+          value: 109.76,
+          source: "annual/2024.pdf p.8",
+        },
+        {
+          year: 2025,
+          quarter: "Q1",
+          value: 116.95,
+          source: "annual/2025.pdf p.8",
+        },
+        {
+          year: 2025,
+          quarter: "Q2",
+          value: 58.42,
+          source: "annual/2025.pdf p.8",
+        },
+        {
+          year: 2025,
+          quarter: "Q3",
+          value: 95.33,
+          source: "annual/2025.pdf p.8",
+        },
+        {
+          year: 2025,
+          quarter: "Q4",
+          value: 37.99,
+          source: "annual/2025.pdf p.8",
+        },
+        { year: 2026, quarter: "Q1", value: 58.77, source: "user_supplied" },
+      ];
+
+      const ranges = {
+        all: (row) => row.year >= 2017,
+        recent: (row) => row.year >= 2023,
+        peak: (row) => row.year >= 2021 && row.year <= 2022,
+        normal: (row) => row.year <= 2020,
+      };
+
+      const labels = {
+        all: "2017Q1-2026Q1 · 单位：亿元",
+        recent: "2023Q1-2026Q1 · 单位：亿元",
+        peak: "2021Q1-2022Q4 · 单位：亿元",
+        normal: "2017Q1-2020Q4 · 单位：亿元",
+      };
+
+      const quarters = ["Q1", "Q2", "Q3", "Q4"];
+      const maxValue = Math.max(...DATA.map((row) => row.value));
+
+      function fmt(value) {
+        if (value === null || value === undefined || Number.isNaN(value))
+          return "";
+        return value.toFixed(2);
+      }
+
+      function pct(current, base) {
+        if (!base && base !== 0) return "";
+        if (base === 0) return "";
+        const value = (current / base - 1) * 100;
+        return `${value >= 0 ? "+" : ""}${value.toFixed(1)}%`;
+      }
+
+      function colorFor(row) {
+        if (row.value < 0) return "#a3483c";
+        if (row.year >= 2021 && row.year <= 2022) return "#b7791f";
+        if (row.value >= 100) return "#1e4f78";
+        return "#0f766e";
+      }
+
+      function yScale(value, minY, maxY, top, bottom) {
+        const height = bottom - top;
+        return bottom - ((value - minY) / (maxY - minY)) * height;
+      }
+
+      function drawChart(rangeName = "all") {
+        const rows = DATA.filter(ranges[rangeName]);
+        const svg = document.getElementById("profitChart");
+        const width = 1120;
+        const height = 430;
+        const left = 58;
+        const right = 22;
+        const top = 24;
+        const bottom = 354;
+        const plotW = width - left - right;
+        const maxY =
+          Math.ceil(Math.max(...rows.map((row) => row.value), 20) / 50) * 50;
+        const minY = Math.min(
+          -20,
+          Math.floor(Math.min(...rows.map((row) => row.value), 0) / 20) * 20,
+        );
+        const zeroY = yScale(0, minY, maxY, top, bottom);
+        const step = plotW / rows.length;
+        const barW = Math.max(10, Math.min(24, step * 0.58));
+        const ticks = [
+          minY,
+          0,
+          maxY * 0.25,
+          maxY * 0.5,
+          maxY * 0.75,
+          maxY,
+        ].filter((v, i, arr) => arr.indexOf(v) === i);
+
+        let html = `<rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>`;
+
+        for (const tick of ticks) {
+          const y = yScale(tick, minY, maxY, top, bottom);
+          html += `<line class="grid-line" x1="${left}" y1="${y.toFixed(1)}" x2="${width - right}" y2="${y.toFixed(1)}"></line>`;
+          html += `<text class="axis" x="${left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end">${Math.round(tick)}</text>`;
+        }
+        html += `<line class="zero-line" x1="${left}" y1="${zeroY.toFixed(1)}" x2="${width - right}" y2="${zeroY.toFixed(1)}"></line>`;
+
+        const points = rows
+          .map((row, index) => {
+            const x = left + step * index + step / 2;
+            const y = yScale(row.value, minY, maxY, top, bottom);
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          })
+          .join(" ");
+
+        rows.forEach((row, index) => {
+          const x = left + step * index + step / 2;
+          const y = yScale(row.value, minY, maxY, top, bottom);
+          const barX = x - barW / 2;
+          const barY = row.value >= 0 ? y : zeroY;
+          const barH = Math.max(2, Math.abs(zeroY - y));
+          const label = `${row.year}${row.quarter}`;
+          const shouldLabel =
+            rangeName !== "all" ||
+            row.quarter === "Q1" ||
+            index === 0 ||
+            index === rows.length - 1;
+          html += `<rect x="${barX.toFixed(1)}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${colorFor(row)}" opacity="0.78">
+          <title>${label}: ${fmt(row.value)} 亿元</title>
+        </rect>`;
+          html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#ffffff" stroke="${colorFor(row)}" stroke-width="2">
+          <title>${label}: ${fmt(row.value)} 亿元</title>
+        </circle>`;
+          if (shouldLabel) {
+            html += `<text class="axis" x="${x.toFixed(1)}" y="384" text-anchor="middle">${label}</text>`;
+          }
+        });
+
+        html += `<polyline class="line-profit" points="${points}"></polyline>`;
+        html += `<text class="axis" x="${left}" y="414">归母净利润，亿元</text>`;
+        svg.innerHTML = html;
+        document.getElementById("rangeLabel").textContent = labels[rangeName];
+      }
+
+      function heatColor(value) {
+        if (value === null || value === undefined) return "";
+        if (value < 0)
+          return "background:#f5e8e6;color:#7f2f28;border-color:#d9aaa4";
+        const ratio = Math.max(0, Math.min(1, value / maxValue));
+        const alpha = 0.12 + ratio * 0.66;
+        if (value >= 200)
+          return `background:rgba(183,121,31,${alpha});border-color:rgba(183,121,31,0.55)`;
+        if (value >= 80)
+          return `background:rgba(30,79,120,${alpha});color:${ratio > 0.42 ? "#fff" : "#17202a"};border-color:rgba(30,79,120,0.42)`;
+        return `background:rgba(15,118,110,${alpha});border-color:rgba(15,118,110,0.32)`;
+      }
+
+      function buildHeatmap() {
+        const years = [...new Set(DATA.map((row) => row.year))].sort();
+        const byKey = new Map(
+          DATA.map((row) => [`${row.year}-${row.quarter}`, row]),
+        );
+        const heatmap = document.getElementById("heatmap");
+        let html = `
+        <div class="heat-row">
+          <div class="heat-head">年度</div>
+          <div class="heat-head">Q1</div>
+          <div class="heat-head">Q2</div>
+          <div class="heat-head">Q3</div>
+          <div class="heat-head">Q4</div>
+          <div class="heat-head">合计</div>
+        </div>
+      `;
+        years.forEach((year) => {
+          const values = quarters.map(
+            (q) => byKey.get(`${year}-${q}`)?.value ?? null,
+          );
+          const total = values.reduce((sum, value) => sum + (value ?? 0), 0);
+          html += `<div class="heat-row"><div class="heat-head">${year}</div>`;
+          values.forEach((value) => {
+            if (value === null) {
+              html += `<div class="heat-cell empty">-</div>`;
+            } else {
+              html += `<div class="heat-cell" style="${heatColor(value)}">${fmt(value)}</div>`;
+            }
+          });
+          html += `<div class="heat-cell heat-total">${fmt(total)}</div></div>`;
+        });
+        heatmap.innerHTML = html;
+      }
+
+      function buildTable() {
+        const tbody = document.getElementById("detailRows");
+        const byQuarter = new Map(
+          DATA.map((row) => [`${row.year}-${row.quarter}`, row]),
+        );
+        let html = "";
+        const years = [...new Set(DATA.map((row) => row.year))].sort(
+          (a, b) => b - a,
+        );
+        years.forEach((year) => {
+          const values = quarters.map(
+            (q) => byQuarter.get(`${year}-${q}`)?.value ?? null,
+          );
+          const total = values.reduce((sum, value) => sum + (value ?? 0), 0);
+          html += `
+          <tr>
+            <td><span class="chip">${year}</span></td>
+            ${values.map((value) => `<td class="num">${value === null ? "-" : fmt(value)}</td>`).join("")}
+            <td class="num"><b>${fmt(total)}</b></td>
+          </tr>
+        `;
+        });
+        tbody.innerHTML = html;
+      }
+
+      document.querySelectorAll(".seg").forEach((button) => {
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll(".seg")
+            .forEach((item) => item.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          drawChart(button.dataset.range);
+        });
+      });
+
+      drawChart("all");
+      buildHeatmap();
+      buildTable();
+    </script>
+    <script src="theme.js"></script>
+  </body>
+</html>

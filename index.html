@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控研究档案 · 601919</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有样式 — 覆盖 / 补充 base.css */
+      :root {
+        --gradient-hero: linear-gradient(
+          135deg,
+          #0c2233 0%,
+          #1a4a5e 40%,
+          #0f766e 100%
+        );
+        --gradient-card: linear-gradient(135deg, #1e4f78 0%, #0f766e 100%);
+        --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ===== 粒子画布 ===== */
+      #particleCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.35;
+      }
+
+      /* ===== 导航栏 ===== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--line);
+        background: rgba(247, 244, 238, 0.88);
+        backdrop-filter: blur(20px) saturate(1.2);
+        transition:
+          background var(--transition-med),
+          border-color var(--transition-med);
+      }
+      [data-theme="dark"] .site-header {
+        background: rgba(15, 23, 42, 0.88);
+      }
+
+      .nav {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--navy);
+        background: var(--gradient-card);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 900;
+        border-radius: 8px;
+        transition:
+          transform var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+      .brand:hover .brand-mark {
+        transform: scale(1.08) rotate(-3deg);
+        box-shadow: 0 4px 16px rgba(30, 79, 120, 0.35);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        border-radius: 8px;
+        transition:
+          border-color var(--transition-fast),
+          background var(--transition-fast),
+          color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast),
+          opacity var(--transition-fast),
+          visibility var(--transition-fast);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        background: var(--panel);
+        color: var(--navy);
+      }
+
+      [data-theme="dark"] .nav-links a:hover {
+        color: var(--teal-light);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 2px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: var(--gradient-card);
+        border-radius: 2px;
+        transition:
+          border-color var(--transition-fast),
+          background var(--transition-fast),
+          color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast),
+          opacity var(--transition-fast),
+          visibility var(--transition-fast);
+        transform: translateX(-50%);
+      }
+      .nav-links a:hover::after {
+        width: 60%;
+      }
+
+      /* ===== 主题切换按钮 ===== */
+      .theme-toggle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        font-size: 16px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition:
+          border-color var(--transition-fast),
+          background var(--transition-fast),
+          color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast),
+          opacity var(--transition-fast),
+          visibility var(--transition-fast);
+        margin-left: 4px;
+      }
+      .theme-toggle:hover {
+        border-color: var(--navy);
+        transform: rotate(30deg);
+      }
+
+      .wrap {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+      }
+
+      .masthead {
+        padding: 46px 0 24px;
+        border-bottom: 1px solid var(--line);
+        background: var(--gradient-hero);
+      }
+      .masthead .kicker {
+        color: #94d3c8;
+      }
+      .masthead h1 {
+        color: #fff;
+      }
+      .masthead .lede {
+        color: #cbd5e1;
+      }
+      .masthead .ticker {
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+      }
+      .masthead .btn.primary {
+        background: #fff;
+        color: #0c2233;
+        border-color: #fff;
+      }
+      .masthead .btn.primary:hover {
+        background: #e2e8f0;
+      }
+      .masthead .btn:not(.primary) {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .masthead .btn:not(.primary):hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .masthead .market-panel {
+        background: var(--panel);
+        border-color: var(--line);
+      }
+      .masthead .panel-head h2 {
+        color: var(--ink);
+      }
+      .masthead .asof {
+        color: var(--muted);
+      }
+
+      [data-theme="dark"] .masthead {
+        background: linear-gradient(
+          135deg,
+          #020617 0%,
+          #0f172a 50%,
+          #0c2233 100%
+        );
+      }
+
+      .masthead-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .kicker {
+        margin: 0 0 12px;
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 62px);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        margin: 18px 0 0;
+        max-width: 860px;
+        color: #40464c;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+
+      .ticker-row {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .ticker {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 11px;
+        border: 1px solid #24292f;
+        background: #fff;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .primary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 15px;
+        border: 1px solid #1f2937;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 900;
+        background: #fff;
+        color: #1f2937;
+      }
+
+      .btn.primary {
+        background: #1f2937;
+        color: #fff;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(22, 26, 29, 0.1);
+      }
+
+      .market-panel {
+        background: var(--panel);
+        border: 1px solid #24292f;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .panel-head h2 {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .asof {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        margin-top: 14px;
+        background: #fff;
+      }
+
+      .metric {
+        min-width: 0;
+        padding: 12px 10px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .metric:nth-child(4n) {
+        border-right: 0;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 7px;
+        color: var(--ink);
+        font-size: 24px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .metric small {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .mini-chart {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        background: #fbfcfd;
+        padding: 10px 10px 8px;
+      }
+
+      .mini-chart svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .chart-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .section {
+        padding: 42px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-title {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 18px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .section-title p {
+        margin: 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .thesis-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .thesis {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 22px;
+        min-height: 232px;
+        transition:
+          border-color var(--transition-fast),
+          background var(--transition-fast),
+          color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast),
+          opacity var(--transition-fast),
+          visibility var(--transition-fast);
+      }
+      .thesis:hover {
+        border-color: var(--navy-light);
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .thesis h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .thesis p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      .thesis ul {
+        margin: 16px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .module-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .module {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        background: #fff;
+        border: 1px solid #24292f;
+        border-radius: 8px;
+        padding: 18px;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease;
+      }
+
+      .module:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(22, 26, 29, 0.12);
+      }
+
+      .module-tag {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .module h3 {
+        margin: 8px 0 0;
+        font-size: 20px;
+        line-height: 1.28;
+      }
+
+      .module p {
+        margin: 12px 0 0;
+        color: #475057;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .module-stat {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .module-stat strong {
+        font-size: 22px;
+        color: var(--navy);
+        white-space: nowrap;
+      }
+
+      .module-stat span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid #24292f;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.5;
+        vertical-align: top;
+      }
+
+      .data-table th {
+        width: 26%;
+        background: #f2f4f5;
+        color: #293039;
+        font-weight: 900;
+      }
+
+      .data-table tr:last-child th,
+      .data-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .note-panel {
+        background: #fff;
+        border: 1px solid #24292f;
+        padding: 20px;
+      }
+
+      .note-panel h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .note-panel p,
+      .note-panel li {
+        color: #3f464d;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .note-panel p {
+        margin: 0;
+      }
+
+      .note-panel ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .quote {
+        border-left: 5px solid var(--teal);
+        background: #fff;
+        padding: 18px 20px;
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1.65;
+      }
+
+      .footer {
+        padding: 28px 0 36px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.75;
+      }
+
+      /* ===== 多空评论区 ===== */
+      .comment-section {
+        padding: 42px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .comment-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 18px;
+      }
+
+      .comment-header h2 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      .comment-header p {
+        margin: 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .sentiment-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding: 16px 20px;
+        background: #fff;
+        border: 1px solid #24292f;
+      }
+
+      .sentiment-bar .label {
+        font-size: 13px;
+        font-weight: 900;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .sentiment-track {
+        flex: 1;
+        height: 28px;
+        display: flex;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #e8eaed;
+        min-width: 0;
+      }
+
+      .sentiment-bull {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--red);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        transition: width 0.4s ease;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .sentiment-bear {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--green);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        transition: width 0.4s ease;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .sentiment-count {
+        font-size: 13px;
+        font-weight: 900;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+
+      .comment-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #24292f;
+      }
+
+      .comment-form-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .comment-form input[type="text"],
+      .comment-form textarea {
+        flex: 1;
+        min-width: 160px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .comment-form input[type="text"]:focus,
+      .comment-form textarea:focus {
+        outline: 3px solid rgba(30, 79, 120, 0.18);
+        outline-offset: 2px;
+        border-color: var(--navy);
+        box-shadow: 0 0 0 2px rgba(30, 79, 120, 0.12);
+      }
+
+      .comment-form textarea {
+        resize: vertical;
+        min-height: 72px;
+      }
+
+      .stance-picker {
+        display: flex;
+        gap: 8px;
+      }
+
+      .stance-btn {
+        flex: 1;
+        padding: 10px 16px;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 900;
+        cursor: pointer;
+        background: #fff;
+        color: var(--muted);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease,
+          color 0.15s ease,
+          transform 0.15s ease;
+        text-align: center;
+      }
+
+      .stance-btn:hover {
+        border-color: #24292f;
+      }
+
+      .stance-btn.active-bull {
+        border-color: var(--red);
+        background: #fef2f0;
+        color: var(--red);
+      }
+
+      .stance-btn.active-bear {
+        border-color: var(--green);
+        background: #edf5ef;
+        color: var(--green);
+      }
+
+      .comment-submit-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .comment-submit-row .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .comment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .comment-empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+        font-size: 14px;
+        background: #fff;
+        border: 1px dashed var(--line);
+      }
+
+      .comment-card {
+        display: flex;
+        gap: 14px;
+        padding: 16px 18px;
+        background: #fff;
+        border: 1px solid #24292f;
+      }
+
+      .comment-stance {
+        flex-shrink: 0;
+        width: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 900;
+        border-radius: 4px;
+      }
+
+      .comment-stance.bull {
+        background: #fef2f0;
+        color: var(--red);
+      }
+
+      .comment-stance.bear {
+        background: #edf5ef;
+        color: var(--green);
+      }
+
+      .comment-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .comment-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+
+      .comment-author {
+        font-weight: 900;
+        color: var(--ink);
+      }
+
+      .comment-time {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .comment-text {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #3f464d;
+        word-break: break-word;
+      }
+
+      .comment-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .comment-actions button {
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .comment-actions button:hover {
+        color: var(--ink);
+      }
+
+      /* ===== 滚动动画 ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+
+      /* ===== 回到顶部按钮 ===== */
+      .back-to-top {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 18px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition:
+          border-color var(--transition-med),
+          background var(--transition-med),
+          color var(--transition-med),
+          box-shadow var(--transition-med),
+          transform var(--transition-med),
+          opacity var(--transition-med),
+          visibility var(--transition-med);
+        box-shadow: var(--shadow);
+      }
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .back-to-top:hover {
+        border-color: var(--navy);
+        color: var(--navy);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* ===== 数字突出 ===== */
+      .metric strong .num-highlight {
+        display: inline-block;
+        transition: color var(--transition-fast);
+      }
+
+      @media (max-width: 980px) {
+        .masthead-grid,
+        .two-col,
+        .thesis-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .module-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .market-panel {
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 12px 0;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+
+        .masthead {
+          padding-top: 30px;
+        }
+
+        .metric-grid,
+        .module-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metric {
+          border-right: 0;
+        }
+
+        .metric:nth-child(4n) {
+          border-right: 0;
+        }
+
+        .section-title {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .data-table th,
+        .data-table td {
+          display: block;
+          width: 100%;
+        }
+
+        .data-table th {
+          border-bottom: 0;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#main" aria-label="返回首页顶部">
+          <span class="brand-mark">COS</span>
+          <span>中远海控研究档案</span>
+        </a>
+        <div class="nav-links">
+          <a href="#dashboard">全景</a>
+          <a href="#modules">报告</a>
+          <a href="#returns">分红复投</a>
+          <a href="#risks">风险</a>
+          <a href="#comments">评论区</a>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="切换深色模式"
+          >
+            🌙
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="masthead" style="position: relative; overflow: hidden">
+        <canvas id="particleCanvas"></canvas>
+        <div class="wrap masthead-grid" style="position: relative; z-index: 1">
+          <div>
+            <p class="kicker">COSCO SHIPPING Holdings · 601919.SH / 01919.HK</p>
+            <h1>从航运周期看中远海控的股东回报</h1>
+            <p class="lede">
+              这是一份面向个人研究的静态专题站。它把中远海控的九年财务价值线、A
+              股估值带、分红节奏和回购注销放在同一张研究地图里，核心问题只有一个：周期波动之下，股东回报是否足够有吸引力。
+            </p>
+            <div class="ticker-row" aria-label="证券代码">
+              <span class="ticker">601919.SH</span>
+              <span class="ticker">01919.HK</span>
+              <span class="ticker">数据截至 2026-05-08</span>
+            </div>
+            <div class="primary-actions">
+              <a class="btn primary" href="cosco_value_line.html">打开价值线</a>
+              <a class="btn" href="#modules">查看专题报告</a>
+            </div>
+          </div>
+
+          <aside class="market-panel" aria-labelledby="snapshot-title">
+            <div class="panel-head">
+              <h2 id="snapshot-title">关键快照</h2>
+              <span class="asof">2025 年报口径</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric">
+                <span>2025 营业收入</span>
+                <strong>2,195.0</strong>
+                <small>亿元，同比 -6.1%</small>
+              </div>
+              <div class="metric">
+                <span>2025 归母净利</span>
+                <strong>308.7</strong>
+                <small>亿元，同比 -37.1%</small>
+              </div>
+              <div class="metric">
+                <span>A 股收盘价</span>
+                <strong>14.03</strong>
+                <small>元，2026-05-08</small>
+              </div>
+              <div class="metric">
+                <span>静态 PB</span>
+                <strong>0.93x</strong>
+                <small>每股净资产 15.10 元</small>
+              </div>
+              <div class="metric">
+                <span>静态 PE</span>
+                <strong>7.05x</strong>
+                <small>EPS 1.99 元</small>
+              </div>
+              <div class="metric">
+                <span>2025 每股分红</span>
+                <strong>1.00</strong>
+                <small>元，含中报 + 年报预案</small>
+              </div>
+              <div class="metric">
+                <span>近三年分红率</span>
+                <strong>约 50%</strong>
+                <small>2023-2025 年</small>
+              </div>
+              <div class="metric">
+                <span>近三年回购注销</span>
+                <strong>98.4</strong>
+                <small>亿元，A+H 合计</small>
+              </div>
+            </div>
+
+            <div class="mini-chart" aria-label="收入、利润与运价周期示意图">
+              <svg viewBox="0 0 560 210" role="img">
+                <title>2017-2025 收入、净利润与 CCFI 周期示意</title>
+                <rect
+                  x="0"
+                  y="0"
+                  width="560"
+                  height="210"
+                  fill="#fbfcfd"
+                ></rect>
+                <g stroke="#d8dde2" stroke-width="1">
+                  <line x1="38" y1="24" x2="536" y2="24"></line>
+                  <line x1="38" y1="70" x2="536" y2="70"></line>
+                  <line x1="38" y1="116" x2="536" y2="116"></line>
+                  <line x1="38" y1="162" x2="536" y2="162"></line>
+                </g>
+                <polyline
+                  points="38,150 100,137 162,124 224,115 286,60 348,42 410,114 472,92 536,98"
+                  fill="none"
+                  stroke="#1e4f78"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></polyline>
+                <polyline
+                  points="38,165 100,166 162,164 224,162 286,123 348,112 410,157 472,145 536,154"
+                  fill="none"
+                  stroke="#0f766e"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></polyline>
+                <polyline
+                  points="38,158 100,158 162,157 224,145 286,53 348,40 410,149 472,108 536,131"
+                  fill="none"
+                  stroke="#a3483c"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="8 5"
+                ></polyline>
+                <g fill="#1e4f78">
+                  <circle cx="286" cy="60" r="4"></circle>
+                  <circle cx="348" cy="42" r="4"></circle>
+                  <circle cx="536" cy="98" r="4"></circle>
+                </g>
+                <g fill="#0f766e">
+                  <circle cx="286" cy="123" r="4"></circle>
+                  <circle cx="348" cy="112" r="4"></circle>
+                  <circle cx="536" cy="154" r="4"></circle>
+                </g>
+                <g fill="#3f464d" font-size="11" font-weight="800">
+                  <text x="38" y="194" text-anchor="middle">2017</text>
+                  <text x="286" y="194" text-anchor="middle">2021</text>
+                  <text x="348" y="194" text-anchor="middle">2022</text>
+                  <text x="536" y="194" text-anchor="middle">2025</text>
+                </g>
+              </svg>
+              <div class="chart-caption">
+                <span>蓝：收入</span>
+                <span>绿：归母净利</span>
+                <span>红虚线：CCFI</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="wrap">
+          <div class="section-title reveal">
+            <h2>研究主线</h2>
+            <p>
+              中远海控不是线性成长股，更像一台放大航运周期的现金流机器。研究它，重点不是预测某一天运价，而是看周期低位时资产、现金流和股东回报是否提供足够安全边际。
+            </p>
+          </div>
+
+          <div class="thesis-grid">
+            <article class="thesis reveal">
+              <h3>经营端：利润跟随航运周期大幅摆动</h3>
+              <p>
+                2021-2022 年高景气带来利润峰值，2023 年周期回落后盈利压缩，2024
+                年修复，2025
+                年再次回落。价值线里最重要的信号是：收入、毛利率、CCFI
+                与净利润高度同向。
+              </p>
+              <ul>
+                <li>2025 营收 2,195.0 亿元，归母净利 308.7 亿元</li>
+                <li>2025 航运毛利率 19.4%，仍明显低于 2021-2022 高点</li>
+              </ul>
+            </article>
+
+            <article class="thesis reveal">
+              <h3>回报端：分红和回购改变持有体验</h3>
+              <p>
+                2021 年恢复现金分红后，公司逐步形成中报 + 年报的节奏。2023-2025
+                年分红率约 50%，叠加回购并注销，股东回报不再只依赖股价上涨。
+              </p>
+              <ul>
+                <li>2025 每股分红合计 1.00 元</li>
+                <li>2023-2025 回购并注销金额合计约 98.4 亿元</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="modules" class="section">
+        <div class="wrap">
+          <div class="section-title reveal">
+            <h2>专题报告</h2>
+            <p>
+              这些页面各自回答一个问题：公司基本面怎样、季度利润如何波动、当前估值贵不贵、分红能带来什么、回购注销贡献多少。
+            </p>
+          </div>
+
+          <div class="module-grid">
+            <a
+              class="module reveal reveal-delay-1"
+              href="cosco_value_line.html"
+            >
+              <div>
+                <span class="module-tag">Value Line</span>
+                <h3>九年价值线</h3>
+                <p>
+                  把 2017-2025
+                  年收入、净利、现金流、ROE、EPS、每股净资产、航运毛利率和 CCFI
+                  放在一页里。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>9 年</strong>
+                <span>财务全景</span>
+              </div>
+            </a>
+
+            <a
+              class="module reveal reveal-delay-2"
+              href="cosco_quarterly_profit.html"
+            >
+              <div>
+                <span class="module-tag">Quarterly</span>
+                <h3>季度利润可视化</h3>
+                <p>
+                  把 2017-2026Q1
+                  单季归母净利润展开，观察周期爬坡、峰值、回落和最新季度的位置。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>58.77</strong>
+                <span>2026Q1 亿元</span>
+              </div>
+            </a>
+
+            <a
+              class="module reveal reveal-delay-3"
+              href="cosco_2025_xueqiu_profit_predictions.html"
+            >
+              <div>
+                <span class="module-tag">Predictions</span>
+                <h3>2025 年利润预测样本</h3>
+                <p>
+                  整理雪球公开样本中 20 个对 2025
+                  各季度和全年利润的预测区间与单点值，对照实际业绩复盘偏差。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>308.68</strong>
+                <span>实际归母净利</span>
+              </div>
+            </a>
+
+            <a
+              class="module reveal reveal-delay-4"
+              href="cosco_a_share_valuation_longcard.html"
+            >
+              <div>
+                <span class="module-tag">Valuation</span>
+                <h3>A 股历史估值带</h3>
+                <p>
+                  按未复权日线统计年度高低价与平均收盘价，再结合 EPS /
+                  每股净资产看 PE、PB 区间。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>0.93x</strong>
+                <span>当前 PB</span>
+              </div>
+            </a>
+
+            <a class="module reveal reveal-delay-4" href="peer_comparison.html">
+              <div>
+                <span class="module-tag">Peers</span>
+                <h3>全球同行对比</h3>
+                <p>
+                  把中远海控与马士基、赫伯罗特、东方海外、ZIM、长荣、阳明、万海放在一起看。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>8 家</strong>
+                <span>集运同行</span>
+              </div>
+            </a>
+
+            <a
+              class="module reveal reveal-delay-4"
+              href="cosco_dividend_longcard.html"
+            >
+              <div>
+                <span class="module-tag">Dividend</span>
+                <h3>分红数据总览</h3>
+                <p>
+                  整理 2021-2025 每股现金分红，观察从恢复分红到中报 +
+                  年报双次分红的节奏变化。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>7.56</strong>
+                <span>五年累计元/股</span>
+              </div>
+            </a>
+
+            <a
+              class="module reveal reveal-delay-4"
+              href="cosco_buyback_longcard.html"
+            >
+              <div>
+                <span class="module-tag">Buyback</span>
+                <h3>回购并注销</h3>
+                <p>
+                  拆分 A 股与 H
+                  股回购注销明细，观察回购对每股权益、每股分红和股本结构的影响。
+                </p>
+              </div>
+              <div class="module-stat">
+                <strong>98.4</strong>
+                <span>亿元累计回购</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="returns" class="section">
+        <div class="wrap">
+          <div class="section-title reveal">
+            <h2>分红复投视角</h2>
+            <p>
+              从长期持有者角度看，股价维持在当前位置不一定是坏事。只要分红框架延续，低估值区间反而提升了红利再投资买回股份的效率。
+            </p>
+          </div>
+
+          <div class="two-col">
+            <table
+              class="data-table reveal reveal-delay-1"
+              aria-label="分红复投假设"
+            >
+              <caption class="sr-only">
+                分红复投假设
+              </caption>
+              <tbody>
+                <tr>
+                  <th scope="row">当前价格</th>
+                  <td>2026-05-08 A 股收盘 14.03 元。</td>
+                </tr>
+                <tr>
+                  <th scope="row">2025 分红</th>
+                  <td>每股合计 1.00 元，约等于 7.13% 的静态股息率。</td>
+                </tr>
+                <tr>
+                  <th scope="row">复投含义</th>
+                  <td>
+                    不考虑税费时，每 1 股分红大约可买回 0.071
+                    股。股价越低，同样分红买回的股份越多。
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">核心逻辑</th>
+                  <td>
+                    股价横盘时，账户市值未必马上上涨，但持股数量会通过复投增加；新增股份下一期继续参与分红。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="note-panel reveal reveal-delay-2">
+              <h3>一句话理解</h3>
+              <p>
+                对分红复投者来说，低
+                PB、高股息率、持续回购注销的组合，意味着每次现金回报都有机会转化为更多股权。等到周期反转时，收益不只来自估值修复，也来自低位积累下来的更多股份。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="risks" class="section">
+        <div class="wrap">
+          <div class="section-title reveal">
+            <h2>风险与口径</h2>
+            <p>
+              这份网站是研究材料，不是投资建议。中远海控的核心变量仍是航运周期，分红和回购也不保证未来按同样强度持续。
+            </p>
+          </div>
+
+          <div class="two-col">
+            <div class="note-panel reveal reveal-delay-1">
+              <h3>主要风险</h3>
+              <ul>
+                <li>全球贸易需求、运价、有效运力和新船交付变化。</li>
+                <li>地缘事件可能短期推高或扰动运价，也可能影响航线效率。</li>
+                <li>周期下行时盈利和分红金额可能下降。</li>
+                <li>
+                  静态 PE 对周期股容易失真，PB
+                  与现金回报也需要结合运价阶段判断。
+                </li>
+              </ul>
+            </div>
+
+            <div class="note-panel">
+              <h3>数据口径</h3>
+              <ul>
+                <li>核心财务数据来自 2017-2025 年年报。</li>
+                <li>
+                  CCFI 2017-2021 年来自年报披露，2022-2025
+                  年取上海航运交易所年度均值。
+                </li>
+                <li>
+                  分红数据来自东方财富股息分红记录整理，2025
+                  年年报分红为预案口径。
+                </li>
+                <li>
+                  A 股估值带依据未复权历史价格与年报 EPS / 每股净资产估算。
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="quote" style="margin-top: 16px">
+            分红复投 + 回购注销 + PB 低于
+            1x，不保证短期上涨，但能让长期持有者用时间换取更多股权。
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 多空评论区 ===== -->
+      <section class="comment-section" id="comments">
+        <div class="wrap">
+          <div class="comment-header">
+            <h2>🗣️ 多空评论区</h2>
+            <p>
+              评论区比成交量还大。发表你的观点，标明立场，看看多空双方谁更活跃。
+            </p>
+          </div>
+
+          <!-- 多空比例条 -->
+          <div class="sentiment-bar" id="sentimentBar">
+            <span class="label">📊 多空气氛</span>
+            <div class="sentiment-track">
+              <div class="sentiment-bull" id="bullBar" style="width: 50%">
+                看多 0
+              </div>
+              <div class="sentiment-bear" id="bearBar" style="width: 50%">
+                看空 0
+              </div>
+            </div>
+            <span class="sentiment-count" id="sentimentCount">共 0 条</span>
+          </div>
+
+          <!-- 评论表单 -->
+          <div class="comment-form" id="commentForm">
+            <div class="comment-form-row">
+              <input
+                type="text"
+                id="commentName"
+                placeholder="你的昵称（选填）"
+                maxlength="16"
+              />
+            </div>
+            <div class="comment-form-row">
+              <textarea
+                id="commentText"
+                placeholder="写下你的观点……"
+                maxlength="500"
+              ></textarea>
+            </div>
+            <div class="comment-form-row">
+              <div class="stance-picker">
+                <button
+                  type="button"
+                  class="stance-btn active-bull"
+                  data-stance="bull"
+                  id="stanceBull"
+                >
+                  🐂 看多
+                </button>
+                <button
+                  type="button"
+                  class="stance-btn"
+                  data-stance="bear"
+                  id="stanceBear"
+                >
+                  🐻 看空
+                </button>
+              </div>
+            </div>
+            <div class="comment-submit-row">
+              <span class="hint">理性发言，友善讨论</span>
+              <button type="button" class="btn primary" id="submitComment">
+                发表观点
+              </button>
+            </div>
+          </div>
+
+          <!-- 评论列表 -->
+          <div class="comment-list" id="commentList">
+            <div class="comment-empty" id="commentEmpty">
+              还没有评论，来当第一个发表观点的人吧 🎯
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 回到顶部按钮 ===== -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="回到顶部"
+    >
+      ↑
+    </button>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ========== 1. 粒子画布动画 ========== */
+        const canvas = document.getElementById("particleCanvas");
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+          let particles = [];
+          let w, h;
+
+          function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            w = canvas.width = rect.width;
+            h = canvas.height = rect.height;
+          }
+          resize();
+          window.addEventListener("resize", resize);
+
+          class Particle {
+            constructor() {
+              this.reset();
+            }
+            reset() {
+              this.x = Math.random() * w;
+              this.y = Math.random() * h;
+              this.size = Math.random() * 2.5 + 0.5;
+              this.speedX = (Math.random() - 0.5) * 0.3;
+              this.speedY = (Math.random() - 0.5) * 0.3;
+              this.opacity = Math.random() * 0.4 + 0.1;
+            }
+            update() {
+              this.x += this.speedX;
+              this.y += this.speedY;
+              if (this.x < 0 || this.x > w || this.y < 0 || this.y > h)
+                this.reset();
+            }
+            draw() {
+              ctx.beginPath();
+              ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+              ctx.fill();
+            }
+          }
+
+          const count = Math.min(80, Math.floor((w * h) / 12000));
+          for (let i = 0; i < count; i++) particles.push(new Particle());
+
+          function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+              for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                  ctx.beginPath();
+                  ctx.moveTo(particles[i].x, particles[i].y);
+                  ctx.lineTo(particles[j].x, particles[j].y);
+                  ctx.strokeStyle = `rgba(255, 255, 255, ${0.08 * (1 - dist / 120)})`;
+                  ctx.lineWidth = 0.5;
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          function animate() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach((p) => {
+              p.update();
+              p.draw();
+            });
+            drawLines();
+            requestAnimationFrame(animate);
+          }
+          animate();
+        }
+
+        /* ========== 2. 滚动触发动画 ========== */
+        const revealEls = document.querySelectorAll(".reveal");
+        if (revealEls.length && "IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add("visible"));
+        }
+
+        /* ========== 3. 深色模式 ========== */
+        const themeToggle = document.getElementById("themeToggle");
+        const htmlEl = document.documentElement;
+
+        function setTheme(theme) {
+          htmlEl.setAttribute("data-theme", theme);
+          themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+          try {
+            localStorage.setItem("cosco_theme", theme);
+          } catch {}
+        }
+
+        if (themeToggle) {
+          const saved = (() => {
+            try {
+              return localStorage.getItem("cosco_theme");
+            } catch {}
+          })();
+          if (
+            saved === "dark" ||
+            (!saved &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            setTheme("dark");
+          }
+          themeToggle.addEventListener("click", () => {
+            setTheme(
+              htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark",
+            );
+          });
+        }
+
+        /* ========== 4. 回到顶部 ========== */
+        const backBtn = document.getElementById("backToTop");
+        if (backBtn) {
+          window.addEventListener(
+            "scroll",
+            () => {
+              backBtn.classList.toggle("show", window.scrollY > 500);
+            },
+            { passive: true },
+          );
+          backBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        /* ========== 5. 评论区系统 ========== */
+        const STORAGE_KEY = "cosco_comments";
+
+        let selectedStance = "bull";
+        let comments = [];
+
+        const bullBtn = document.getElementById("stanceBull");
+        const bearBtn = document.getElementById("stanceBear");
+        const submitBtn = document.getElementById("submitComment");
+        const nameInput = document.getElementById("commentName");
+        const textInput = document.getElementById("commentText");
+        const listEl = document.getElementById("commentList");
+        const emptyEl = document.getElementById("commentEmpty");
+        const bullBar = document.getElementById("bullBar");
+        const bearBar = document.getElementById("bearBar");
+        const countEl = document.getElementById("sentimentCount");
+
+        function formatTime(ts) {
+          const d = new Date(ts);
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function loadComments() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            comments = raw ? JSON.parse(raw) : [];
+          } catch {
+            comments = [];
+          }
+        }
+
+        function saveComments() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        }
+
+        function render() {
+          const bullCount = comments.filter((c) => c.stance === "bull").length;
+          const bearCount = comments.filter((c) => c.stance === "bear").length;
+          const total = comments.length;
+
+          const bullPct =
+            total === 0 ? 50 : Math.round((bullCount / total) * 100);
+          const bearPct = 100 - bullPct;
+          bullBar.style.width = bullPct + "%";
+          bearBar.style.width = bearPct + "%";
+          bullBar.textContent = bullPct >= 12 ? `看多 ${bullCount}` : "";
+          bearBar.textContent = bearPct >= 12 ? `看空 ${bearCount}` : "";
+          countEl.textContent =
+            total === 0
+              ? "暂无评论"
+              : `共 ${total} 条 · 看多 ${bullCount} / 看空 ${bearCount}`;
+
+          const oldCards = listEl.querySelectorAll(".comment-card");
+          oldCards.forEach((el) => el.remove());
+
+          if (total === 0) {
+            emptyEl.style.display = "block";
+            return;
+          }
+          emptyEl.style.display = "none";
+
+          const sorted = [...comments].sort((a, b) => b.time - a.time);
+          sorted.forEach((c) => {
+            const card = document.createElement("div");
+            card.className = "comment-card";
+
+            const stanceLabel = c.stance === "bull" ? "看多" : "看空";
+            const stanceClass = c.stance === "bull" ? "bull" : "bear";
+
+            card.innerHTML = `
+          <div class="comment-stance ${stanceClass}">${stanceLabel}</div>
+          <div class="comment-body">
+            <div class="comment-meta">
+              <span class="comment-author">${escHtml(c.name || "匿名股友")}</span>
+              <span class="comment-time">${formatTime(c.time)}</span>
+            </div>
+            <p class="comment-text">${escHtml(c.text)}</p>
+            <div class="comment-actions">
+              <button type="button" class="like-btn" data-id="${c.id}">👍 ${c.likes || 0}</button>
+              <button type="button" class="delete-btn" data-id="${c.id}">🗑️ 删除</button>
+            </div>
+          </div>
+        `;
+
+            listEl.appendChild(card);
+          });
+
+          listEl.querySelectorAll(".like-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const id = this.dataset.id;
+              const comment = comments.find((c) => String(c.id) === id);
+              if (comment) {
+                comment.likes = (comment.likes || 0) + 1;
+                saveComments();
+                render();
+              }
+            });
+          });
+
+          listEl.querySelectorAll(".delete-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const id = this.dataset.id;
+              if (!confirm("确定删除这条评论？")) return;
+              comments = comments.filter((c) => String(c.id) !== id);
+              saveComments();
+              render();
+            });
+          });
+        }
+
+        function escHtml(s) {
+          const div = document.createElement("div");
+          div.textContent = s;
+          return div.innerHTML;
+        }
+
+        if (bullBtn && bearBtn && submitBtn && textInput) {
+          bullBtn.addEventListener("click", function () {
+            selectedStance = "bull";
+            bullBtn.className = "stance-btn active-bull";
+            bearBtn.className = "stance-btn";
+          });
+
+          bearBtn.addEventListener("click", function () {
+            selectedStance = "bear";
+            bearBtn.className = "stance-btn active-bear";
+            bullBtn.className = "stance-btn";
+          });
+
+          submitBtn.addEventListener("click", function () {
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+
+            if (!text) {
+              alert("请输入评论内容");
+              textInput.focus();
+              return;
+            }
+            if (text.length < 2) {
+              alert("评论太短了，多说两句吧");
+              textInput.focus();
+              return;
+            }
+
+            comments.push({
+              id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              name: name || "匿名股友",
+              text: text,
+              stance: selectedStance,
+              time: Date.now(),
+              likes: 0,
+            });
+            saveComments();
+            render();
+            textInput.value = "";
+            textInput.focus();
+          });
+
+          textInput.addEventListener("keydown", function (e) {
+            if (e.ctrlKey && e.key === "Enter") submitBtn.click();
+          });
+        }
+
+        loadComments();
+        render();
+      })();
+    </script>
+
+    <footer class="footer">
+      <div class="wrap">
+        本站为本地静态研究页，页面链接指向同目录下现有报告
+        HTML。所有数据仅供个人研究使用，不构成任何投资建议。<br />
+        生成口径：财务数据与专题报告沿用当前项目
+        <code>value_line.py</code>、<code>reports/</code> 中的整理口径。
+      </div>
+    </footer>
+  </body>
+</html>

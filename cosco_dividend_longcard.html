@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中远海控分红数据长图</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* 页面专有 — 长图卡蓝色渐变 Hero 及其组件 */
+      .sheet {
+        width: min(1080px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 28px 28px 36px;
+      }
+      .hero-blue {
+        background: linear-gradient(135deg, #174ea6, #2a74d6);
+        color: #fff;
+        border-radius: 10px;
+        padding: 28px 30px 24px;
+        box-shadow: 0 12px 36px rgba(23, 78, 166, 0.16);
+      }
+      .hero-blue .eyebrow {
+        font-size: 14px;
+        opacity: 0.85;
+        margin-bottom: 8px;
+      }
+      .hero-blue h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 34px);
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .hero-blue .sub {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 1.7;
+        opacity: 0.95;
+      }
+      .hero-blue .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .hero-blue .metric {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 14px 16px;
+        backdrop-filter: blur(4px);
+      }
+      .hero-blue .metric .label {
+        font-size: 13px;
+        opacity: 0.85;
+        margin-bottom: 8px;
+      }
+      .hero-blue .metric .value {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .section {
+        margin-top: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .section-title {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .section-note {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+      }
+      .summary {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .total-row td {
+        font-weight: 800;
+        background: var(--blue-soft);
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <a class="back" href="index.html">返回新版归档</a>
+        <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+          🌙
+        </button>
+      </div>
+    </header>
+    <div id="main" class="sheet">
+      <div class="hero">
+        <div class="eyebrow">COSCO SHIPPING Holdings 分红数据整理版</div>
+        <h1>中远海控 2021-2025 分红总览</h1>
+        <div class="sub">
+          以每股现金分红为主线，按年报分红与中报分红合并口径整理。适合快速看近几年股东回报节奏。
+        </div>
+        <div class="grid">
+          <div class="metric">
+            <div class="label">五年累计分红</div>
+            <div class="value">7.56 元/股</div>
+          </div>
+          <div class="metric">
+            <div class="label">2025 年度分红</div>
+            <div class="value">1.00 元/股</div>
+          </div>
+          <div class="metric">
+            <div class="label">2022-2025 分红率</div>
+            <div class="value">约 50%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">年度分红明细</h2>
+        <div class="section-note">
+          按每股口径整理，2022 年起年报与中报通常均有现金分红安排。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控 2021-2025 年度分红明细
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">年度</th>
+                <th scope="col">明细（元/股）</th>
+                <th scope="col">年度合计</th>
+                <th scope="col">分红率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025</td>
+                <td>年报预案 0.44 + 中报 0.56</td>
+                <td>1.00 元/股</td>
+                <td>50%</td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>年报 1.03 + 中报 0.52</td>
+                <td>1.55 元/股</td>
+                <td>50%</td>
+              </tr>
+              <tr>
+                <td>2023</td>
+                <td>年报 0.23 + 中报 0.51</td>
+                <td>0.74 元/股</td>
+                <td>50%</td>
+              </tr>
+              <tr>
+                <td>2022</td>
+                <td>年报 1.39 + 中报 2.01</td>
+                <td>3.40 元/股</td>
+                <td>50%</td>
+              </tr>
+              <tr>
+                <td>2021</td>
+                <td>年报 0.87</td>
+                <td>0.87 元/股</td>
+                <td>15.6%</td>
+              </tr>
+              <tr class="total-row">
+                <td>五年累计</td>
+                <td></td>
+                <td>7.56 元/股</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">分红节奏变化</h2>
+        <div class="section-note">
+          2021 年恢复分红后，2022-2025 已形成更稳定的“中报 + 年报”双次分红节奏。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控分红节奏变化
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">阶段</th>
+                <th scope="col">特征</th>
+                <th scope="col">观察重点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2021</td>
+                <td>恢复现金分红</td>
+                <td>每股分红 0.87 元，分红率 15.6%，属于恢复性分红年份。</td>
+              </tr>
+              <tr>
+                <td>2022</td>
+                <td>高景气兑现股东回报</td>
+                <td>
+                  每股合计 3.40 元，为近五年最高，首次显著体现中报 +
+                  年报双次分红。
+                </td>
+              </tr>
+              <tr>
+                <td>2023-2025</td>
+                <td>分红率维持约 50%</td>
+                <td>
+                  盈利随周期波动，但分红政策保持稳定，股东回报预期更容易建立。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="section" style="margin-top: 0">
+          <h2 class="section-title">快速结论</h2>
+          <ul class="bullet">
+            <li>2021 年是恢复分红的起点，之后分红频率和分红率都明显提升。</li>
+            <li>
+              2022 年单年分红强度最高，每股合计 3.40
+              元，是高景气利润兑现最充分的一年。
+            </li>
+            <li>
+              2023-2025 每年分红率均维持在约
+              50%，说明公司对股东回报已形成较稳定框架。
+            </li>
+            <li>
+              如果看近五年累计，每股现金回报已达到 7.56 元，对周期股来说并不低。
+            </li>
+          </ul>
+        </div>
+
+        <div class="section" style="margin-top: 0">
+          <h2 class="section-title">一句话理解</h2>
+          <div class="quote">
+            中远海控的分红已经从“有利润时偶发分配”，逐步走向“中报 +
+            年报双次分红、分红率约
+            50%”的相对稳定模式。对投资者来说，关键不只是单年分红高低，而是这套股东回报机制是否能够穿越航运周期持续执行。
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        数据口径：沿用当前项目
+        <code>value_line.py</code>
+        中的分红表，分红明细来自东方财富股息分红记录整理；
+        分红率基于项目现有年报口径。2025
+        年年报分红属于预案口径，正式实施以股东大会通过及公司公告为准。
+      </div>
+    </div>
+    <script src="theme.js"></script>
+  </body>
+</html>

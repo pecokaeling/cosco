@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中远海控 2026Q1 利润预测准确度排名</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+      }
+
+      html {
+        scroll-padding-top: 84px;
+      }
+
+      body.report-page {
+        letter-spacing: 0;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(224, 242, 254, 0.72) 0,
+            rgba(248, 250, 252, 0) 360px
+          ),
+          var(--paper);
+        -webkit-tap-highlight-color: rgba(13, 148, 136, 0.18);
+      }
+
+      [data-theme="dark"] body.report-page {
+        background:
+          linear-gradient(
+            180deg,
+            rgba(12, 74, 110, 0.38) 0,
+            rgba(11, 17, 33, 0) 360px
+          ),
+          var(--paper);
+      }
+
+      .skip-link {
+        position: fixed;
+        left: 16px;
+        top: 12px;
+        z-index: 100;
+        transform: translateY(-140%);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 800;
+        box-shadow: var(--shadow);
+        transition: transform var(--transition-fast);
+      }
+
+      .skip-link:focus-visible {
+        transform: translateY(0);
+      }
+
+      .report-page a:focus-visible,
+      .report-page button:focus-visible {
+        outline: 3px solid rgba(13, 148, 136, 0.36);
+        outline-offset: 3px;
+      }
+
+      .report-page button,
+      .report-page a {
+        touch-action: manipulation;
+      }
+
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .sheet {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 30px 0 44px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+        gap: 28px;
+        align-items: stretch;
+        margin: 0 0 26px;
+        padding: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        color: #fff;
+        background: linear-gradient(
+          135deg,
+          rgba(8, 47, 73, 0.96) 0%,
+          rgba(12, 74, 110, 0.96) 48%,
+          rgba(13, 148, 136, 0.92) 100%
+        );
+        box-shadow: var(--shadow-xl);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero * {
+        min-width: 0;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px
+          );
+        background-size: 56px 56px;
+        opacity: 0.18;
+        pointer-events: none;
+      }
+
+      .hero > * {
+        position: relative;
+        min-width: 0;
+      }
+
+      .kicker {
+        width: fit-content;
+        margin: 0 0 14px;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-break: anywhere;
+        overflow-wrap: anywhere;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 780px;
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+
+      .lede {
+        max-width: 720px;
+        margin: 18px 0 0;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 15px;
+        line-height: 1.85;
+        text-wrap: pretty;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .metric {
+        min-width: 0;
+        min-height: 118px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        box-shadow: none;
+        backdrop-filter: blur(8px);
+        transition:
+          border-color var(--transition-fast),
+          transform var(--transition-fast),
+          background var(--transition-fast);
+      }
+
+      .metric:hover {
+        border-color: rgba(255, 255, 255, 0.36);
+        background: rgba(255, 255, 255, 0.14);
+        box-shadow: none;
+        transform: translateY(-2px);
+      }
+
+      .metric span,
+      .metric small {
+        color: rgba(255, 255, 255, 0.68);
+      }
+
+      .metric strong {
+        color: #fff;
+        font-size: clamp(23px, 3vw, 32px);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-visual {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        background: rgba(3, 7, 18, 0.2);
+        padding: 22px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .actual-card span,
+      .accuracy-scale span {
+        display: block;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .actual-card strong {
+        display: block;
+        margin-top: 10px;
+        color: #fff;
+        font-size: clamp(54px, 8vw, 78px);
+        font-weight: 950;
+        line-height: 0.95;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .actual-card small {
+        display: block;
+        margin-top: 10px;
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .scale-rail {
+        position: relative;
+        height: 72px;
+        margin-top: 16px;
+        overflow: hidden;
+      }
+
+      .scale-line {
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 34px;
+        height: 8px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          #22c55e,
+          #0d9488 42%,
+          #f59e0b 72%,
+          #ef4444
+        );
+      }
+
+      .scale-point {
+        position: absolute;
+        top: 19px;
+        width: 38px;
+        height: 38px;
+        border: 4px solid #fff;
+        border-radius: 999px;
+        background: #0d9488;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+        transform: translateX(-50%);
+      }
+
+      .scale-point.actual {
+        left: 38%;
+      }
+      .scale-point.optimistic {
+        left: 82%;
+        background: #f59e0b;
+      }
+
+      .scale-labels {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.64);
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .section {
+        padding: 34px 0;
+        scroll-margin-top: 84px;
+      }
+
+      .section-head {
+        align-items: flex-end;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+
+      .section-note {
+        margin: 8px 0 0;
+        max-width: 660px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        text-wrap: pretty;
+      }
+
+      .ranking {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .rank-row {
+        display: grid;
+        grid-template-columns: 48px minmax(170px, 1fr) minmax(
+            140px,
+            0.8fr
+          ) minmax(180px, 1.15fr) 92px;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent, var(--teal));
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 14px 16px;
+        box-shadow: var(--shadow-sm);
+        transition:
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast);
+      }
+
+      .rank-row:hover {
+        border-color: rgba(13, 148, 136, 0.42);
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .rank-row.accent-green {
+        --accent: #16a34a;
+      }
+      .rank-row.accent-teal {
+        --accent: #0d9488;
+      }
+      .rank-row.accent-amber {
+        --accent: #f59e0b;
+      }
+      .rank-row.accent-red {
+        --accent: #ef4444;
+      }
+
+      .rank {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--line);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rank.top {
+        background: linear-gradient(135deg, #0d9488, #16a34a);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(13, 148, 136, 0.22);
+      }
+
+      .name,
+      .forecast,
+      .error {
+        min-width: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .name {
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 850;
+        overflow-wrap: anywhere;
+      }
+
+      .forecast {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .track {
+        height: 12px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--line) 82%, var(--panel));
+        overflow: hidden;
+      }
+
+      .bar {
+        height: 100%;
+        width: var(--w, 0%);
+        min-width: 12px;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #0d9488, #16a34a);
+      }
+
+      .bar.zero {
+        width: 12px;
+        background: #16a34a;
+      }
+      .bar.good {
+        background: linear-gradient(90deg, #0d9488, #22c55e);
+      }
+      .bar.mid {
+        background: linear-gradient(90deg, #0d9488, #f59e0b);
+      }
+      .bar.warn {
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+      }
+      .bar.w-8 {
+        --w: 7.6%;
+      }
+      .bar.w-23 {
+        --w: 23.2%;
+      }
+      .bar.w-42 {
+        --w: 41.7%;
+      }
+      .bar.w-69 {
+        --w: 69.2%;
+      }
+
+      .error {
+        justify-self: end;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      table {
+        min-width: 980px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      caption.sr-only,
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        color: var(--navy);
+        letter-spacing: 0.04em;
+      }
+
+      td {
+        min-width: 0;
+        line-height: 1.6;
+      }
+
+      td:first-child {
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .source {
+        max-width: 260px;
+      }
+
+      .source a {
+        color: var(--navy);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      .source a:hover {
+        color: var(--teal);
+      }
+
+      .badge {
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .takeaways {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .takeaway {
+        border-radius: 8px;
+        min-height: 0;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .takeaway::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--teal), var(--amber));
+      }
+
+      .takeaway strong {
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+
+      .takeaway p {
+        font-size: 13px;
+        line-height: 1.75;
+        text-wrap: pretty;
+      }
+
+      .takeaway.full {
+        grid-column: 1 / -1;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(13, 148, 136, 0.08),
+            rgba(217, 119, 6, 0.08)
+          ),
+          var(--panel);
+      }
+
+      .footer {
+        margin-top: 22px;
+        padding: 18px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .skip-link,
+        .metric,
+        .rank-row {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .rank-row {
+          grid-template-columns: 42px minmax(0, 1fr) auto;
+        }
+
+        .rank-row .forecast,
+        .rank-row .track {
+          grid-column: 2 / -1;
+        }
+
+        .rank-row .error {
+          grid-column: 3;
+          grid-row: 1;
+        }
+
+        .takeaways {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .sheet {
+          width: min(100% - 20px, 1180px);
+          padding: 18px 0 34px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          padding: 10px 0;
+        }
+
+        .brand {
+          white-space: normal;
+          line-height: 1.35;
+        }
+
+        .nav-actions {
+          gap: 8px;
+        }
+
+        .back {
+          width: 38px;
+          padding: 0;
+          font-size: 0;
+        }
+
+        .back::before {
+          content: "←";
+          font-size: 18px;
+        }
+
+        .hero {
+          gap: 20px;
+          padding: 24px 18px;
+          border-radius: 12px;
+        }
+
+        .kicker {
+          width: auto;
+          max-width: 100%;
+          line-height: 1.45;
+          word-break: break-word;
+        }
+
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .metric {
+          min-height: 0;
+        }
+
+        .hero-visual {
+          padding: 18px;
+          overflow: hidden;
+        }
+
+        .actual-card strong {
+          font-size: 54px;
+        }
+
+        .scale-point.actual {
+          left: 36%;
+        }
+        .scale-point.optimistic {
+          left: 82%;
+        }
+
+        .section {
+          padding: 28px 0;
+        }
+
+        .rank-row {
+          gap: 10px;
+          padding: 12px;
+        }
+
+        .error {
+          font-size: 13px;
+        }
+
+        th,
+        td {
+          padding: 9px 10px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="report-theme.css" />
+  </head>
+  <body class="report-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">中远海控研究档案</a>
+        <div class="nav-actions">
+          <a class="back" href="index.html">返回归档</a>
+          <button id="themeToggle" type="button" aria-label="切换深色/浅色模式">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="sheet">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="kicker">
+            雪球公开样本整理｜中远海控 2026Q1 归母净利润预测复盘
+          </p>
+          <h1 id="page-title">实际 58.77 亿：Q1 预测准确度排名</h1>
+          <p class="lede">
+            丁菲特仅保留最后口径。点预测按与实际值的绝对误差排序；区间、上下限预测按“实际值到预测区间的最短距离”计算；多情景预测按作者最终表述的“最可能中枢”计算。
+          </p>
+          <ul class="metrics">
+            <li class="metric">
+              <span>实际归母净利润</span>
+              <strong>58.77亿</strong>
+              <small>中远海控2026年一季报</small>
+            </li>
+            <li class="metric">
+              <span>样本数量</span>
+              <strong>10条</strong>
+              <small>9条可排序 + 幸运Huang定性样本</small>
+            </li>
+            <li class="metric">
+              <span>最接近区间</span>
+              <strong>58.48+</strong>
+              <small>丁菲特最后口径：下限命中</small>
+            </li>
+            <li class="metric">
+              <span>有效中枢</span>
+              <strong>55-60亿</strong>
+              <small>季报前后期口径已明显收敛</small>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-visual" aria-label="预测区间视觉摘要">
+          <div class="actual-card">
+            <span>Actual Profit</span>
+            <strong>58.77</strong>
+            <small>亿元，落在后期收敛区间内；明显低于 70-80 亿乐观中枢。</small>
+          </div>
+          <div class="accuracy-scale">
+            <span>Forecast Distance</span>
+            <div class="scale-rail" aria-hidden="true">
+              <div class="scale-line"></div>
+              <div class="scale-point actual" title="实际值 58.77 亿"></div>
+              <div
+                class="scale-point optimistic"
+                title="乐观中枢 70 亿以上"
+              ></div>
+            </div>
+            <div class="scale-labels" aria-hidden="true">
+              <span>命中</span>
+              <span>接近</span>
+              <span>偏离</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" aria-labelledby="ranking-title">
+        <div class="section-head">
+          <div>
+            <h2 id="ranking-title" class="section-title">准确度排名</h2>
+            <p class="section-note">
+              横向条越短，离实际利润越近。区间命中记为0误差，但表格里会标注它是区间/边界口径。
+            </p>
+          </div>
+        </div>
+        <ol class="ranking">
+          <li class="rank-row accent-green">
+            <div><span class="rank top">1</span></div>
+            <div class="name">丁菲特</div>
+            <div class="forecast">58.48亿以上</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar zero"></div>
+            </div>
+            <div class="error">0.00亿</div>
+          </li>
+          <li class="rank-row accent-green">
+            <div><span class="rank top">2</span></div>
+            <div class="name">Terry_JW</div>
+            <div class="forecast">58.5亿以上</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar zero"></div>
+            </div>
+            <div class="error">0.00亿</div>
+          </li>
+          <li class="rank-row accent-teal">
+            <div><span class="rank">3</span></div>
+            <div class="name">万里无云扬帆远航</div>
+            <div class="forecast">60亿左右</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar good w-8"></div>
+            </div>
+            <div class="error">1.23亿</div>
+          </li>
+          <li class="rank-row accent-teal">
+            <div><span class="rank">4</span></div>
+            <div class="name">Captain-Nemo船长</div>
+            <div class="forecast">52±3亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar good w-23"></div>
+            </div>
+            <div class="error">3.77亿</div>
+          </li>
+          <li class="rank-row accent-teal">
+            <div><span class="rank">5</span></div>
+            <div class="name">HIS1963</div>
+            <div class="forecast">转述52±3亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar good w-23"></div>
+            </div>
+            <div class="error">3.77亿</div>
+          </li>
+          <li class="rank-row accent-teal">
+            <div><span class="rank">6</span></div>
+            <div class="name">adiaos45e</div>
+            <div class="forecast">不可能超55亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar good w-23"></div>
+            </div>
+            <div class="error">3.77亿</div>
+          </li>
+          <li class="rank-row accent-amber">
+            <div><span class="rank">7</span></div>
+            <div class="name">轻舟已渡万重山</div>
+            <div class="forecast">48-52亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar mid w-42"></div>
+            </div>
+            <div class="error">6.77亿</div>
+          </li>
+          <li class="rank-row accent-red">
+            <div><span class="rank">8</span></div>
+            <div class="name">养叔的猫</div>
+            <div class="forecast">最可能70-80亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar warn w-69"></div>
+            </div>
+            <div class="error">11.23亿</div>
+          </li>
+          <li class="rank-row accent-red">
+            <div><span class="rank">9</span></div>
+            <div class="name">股海潮生</div>
+            <div class="forecast">转述最可能70-80亿</div>
+            <div class="track" aria-hidden="true">
+              <div class="bar warn w-69"></div>
+            </div>
+            <div class="error">11.23亿</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="detail-title">
+        <div class="section-head">
+          <div>
+            <h2 id="detail-title" class="section-title">明细表与出处</h2>
+            <p class="section-note">
+              准确率 = 1 - 误差 /
+              58.77；多情景预测采用作者最终“最可能中枢”。幸运Huang为方向性判断，不参与误差排名。
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">
+              中远海控2026Q1利润预测准确度明细表
+            </caption>
+            <colgroup>
+              <col class="user-col" />
+              <col class="type-col" />
+              <col class="forecast-col" />
+              <col class="calc-col" />
+              <col class="err-col" />
+              <col class="err-col" />
+              <col class="source-col" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">用户</th>
+                <th scope="col">类型</th>
+                <th scope="col">预测口径</th>
+                <th scope="col">误差计算</th>
+                <th scope="col" class="num">误差</th>
+                <th scope="col" class="num">准确率</th>
+                <th scope="col">出处</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>丁菲特</td>
+                <td><span class="badge green">最后口径</span></td>
+                <td>58.48亿是下限</td>
+                <td>实际值高于下限，区间命中</td>
+                <td class="num">0.00亿</td>
+                <td class="num">100.0%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/2562702674/385414536"
+                    >xueqiu.com/2562702674/385414536</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Terry_JW</td>
+                <td><span class="badge green">后期口径</span></td>
+                <td>50-55亿；可能做到58.5亿以上</td>
+                <td>按58.5亿以上判断，区间命中</td>
+                <td class="num">0.00亿</td>
+                <td class="num">100.0%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/S/01919/time?page=99"
+                    >xueqiu.com/S/01919/time?page=99</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>万里无云扬帆远航</td>
+                <td><span class="badge green">点预测</span></td>
+                <td>60亿左右</td>
+                <td>|60 - 58.77|</td>
+                <td class="num">1.23亿</td>
+                <td class="num">97.9%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/1314058115/383165724"
+                    >xueqiu.com/1314058115/383165724</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Captain-Nemo船长</td>
+                <td><span class="badge blue">区间预测</span></td>
+                <td>52±3亿，即49-55亿</td>
+                <td>58.77 - 55</td>
+                <td class="num">3.77亿</td>
+                <td class="num">93.6%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/7448680761/383327823"
+                    >xueqiu.com/7448680761/383327823</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>HIS1963</td>
+                <td><span class="badge blue">转述</span></td>
+                <td>引用船长框架：52±3亿</td>
+                <td>58.77 - 55</td>
+                <td class="num">3.77亿</td>
+                <td class="num">93.6%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/1760673340/383949707"
+                    >xueqiu.com/1760673340/383949707</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>adiaos45e</td>
+                <td><span class="badge amber">边界判断</span></td>
+                <td>不可能超55亿</td>
+                <td>58.77 - 55</td>
+                <td class="num">3.77亿</td>
+                <td class="num">93.6%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/1220864727/381227155"
+                    >xueqiu.com/1220864727/381227155</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>轻舟已渡万重山</td>
+                <td><span class="badge amber">评论预测</span></td>
+                <td>48-52亿</td>
+                <td>58.77 - 52</td>
+                <td class="num">6.77亿</td>
+                <td class="num">88.5%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/1314058115/383165724"
+                    >xueqiu.com/1314058115/383165724</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>养叔的猫</td>
+                <td><span class="badge red">多情景预测</span></td>
+                <td>保守底50.5-53.5亿；最终中枢70-80亿</td>
+                <td>按70-80中枢：70 - 58.77</td>
+                <td class="num">11.23亿</td>
+                <td class="num">80.9%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/5742821612/381186933"
+                    >xueqiu.com/5742821612/381186933</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>股海潮生</td>
+                <td><span class="badge red">转述</span></td>
+                <td>转述养叔的猫：50-53底、70-80最可能、85-95顶</td>
+                <td>按70-80中枢：70 - 58.77</td>
+                <td class="num">11.23亿</td>
+                <td class="num">80.9%</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/4437578643/381195390"
+                    >xueqiu.com/4437578643/381195390</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>幸运Huang</td>
+                <td><span class="badge gray">定性判断</span></td>
+                <td>Q1比去年差很多，环比Q4增长</td>
+                <td>实际58.77亿，高于2025Q4的37.99亿，低于2025Q1的116.95亿</td>
+                <td class="num">不排名</td>
+                <td class="num">方向命中</td>
+                <td class="source">
+                  <a href="https://xueqiu.com/3638220949/380242861"
+                    >xueqiu.com/3638220949/380242861</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title" class="section-title">复盘结论</h2>
+        <div class="takeaways">
+          <div class="takeaway">
+            <strong>1. 后期口径明显更准</strong>
+            <p>
+              丁菲特最后口径、Terry_JW后期口径与实际58.77亿高度贴近，说明季报前有效信息已向55-60亿收敛。
+            </p>
+          </div>
+          <div class="takeaway">
+            <strong>2. 悲观派低估不算离谱</strong>
+            <p>
+              52±3亿、不超过55亿这类判断低估了利润，但误差约3.77亿，仍属于接近区间。
+            </p>
+          </div>
+          <div class="takeaway">
+            <strong>3. 70-80亿明显偏乐观</strong>
+            <p>
+              养叔的猫最终中枢70-80亿相对实际偏高，主要错在Q1运价与利润兑现力度。
+            </p>
+          </div>
+          <div class="takeaway full">
+            <strong>补充：幸运Huang方向判断命中</strong>
+            <p>
+              幸运Huang在《从运价走势拍脑袋看26年预期》中判断Q1利润同比去年明显下降、但环比2025Q4增长；实际58.77亿符合这个方向，但没有明确点数，所以不放入准确度排名。
+            </p>
+          </div>
+        </div>
+        <p class="footer">
+          说明：实际利润来源为<a
+            href="https://static.cninfo.com.cn/finalpage/2026-04-30/1225261386.PDF"
+            >中远海控2026年一季度报告</a
+          >，归母净利润5,876,939,302.39元，约58.77亿元。
+          雪球存在登录与搜索索引限制，本页为公开可追溯样本整理，不代表全站完整统计，不构成投资建议。
+        </p>
+      </section>
+    </main>
+    <script src="theme.js"></script>
+  </body>
+</html>
